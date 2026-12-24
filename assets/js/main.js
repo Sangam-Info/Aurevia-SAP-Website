@@ -57,4 +57,31 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
+
+  /* ---- Carousel ---- */
+  document.querySelectorAll("[data-carousel]").forEach(function (root) {
+    var track = root.querySelector(".carousel__track");
+    var slides = root.querySelectorAll(".slide");
+    var prev = root.querySelector("[data-carousel-prev]");
+    var next = root.querySelector("[data-carousel-next]");
+    var i = 0;
+    var go = function (n) {
+      i = (n + slides.length) % slides.length;
+      track.style.transform = "translateX(" + (-i * 100) + "%)";
+    };
+    if (prev) prev.addEventListener("click", function () { go(i - 1); });
+    if (next) next.addEventListener("click", function () { go(i + 1); });
+    go(0);
+  });
+
+  /* ---- FAQ accordion ---- */
+  document.querySelectorAll(".faq__q").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var item = btn.closest(".faq__item");
+      var panel = item.querySelector(".faq__a");
+      var open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      panel.style.maxHeight = open ? panel.scrollHeight + "px" : null;
+    });
+  });
 })();

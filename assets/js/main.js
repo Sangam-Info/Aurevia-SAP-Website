@@ -95,4 +95,44 @@
       panel.style.maxHeight = open ? panel.scrollHeight + "px" : null;
     });
   });
+
+  /* ---- Let's Talk popup (modal) ---- */
+  var modal = document.getElementById("letsTalk");
+  if (modal) {
+    var openModal = function (e) {
+      if (e) e.preventDefault();
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      var first = modal.querySelector("input, select, textarea");
+      if (first) setTimeout(function () { first.focus(); }, 120);
+    };
+    var closeModal = function () {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+    };
+    document.querySelectorAll("[data-popup-open]").forEach(function (o) { o.addEventListener("click", openModal); });
+    modal.querySelectorAll("[data-popup-close]").forEach(function (c) { c.addEventListener("click", closeModal); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal(); });
+
+    var form = document.getElementById("letsTalkForm");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        var d = new FormData(form);
+        var subject = encodeURIComponent("Enquiry: " + (d.get("interest") || "General"));
+        var body = encodeURIComponent(
+          "Name: " + (d.get("name") || "") +
+          "\nEmail: " + (d.get("email") || "") +
+          "\nArea of interest: " + (d.get("interest") || "") +
+          "\n\nRequirement details:\n" + (d.get("details") || "")
+        );
+        var note = document.getElementById("letsTalkNote");
+        window.location.href = "mailto:info@aureviacs.com?subject=" + subject + "&body=" + body;
+        if (note) { note.hidden = false; note.textContent = "Opening your email app to send to info@aureviacs.com…"; }
+      });
+    }
+  }
 })();

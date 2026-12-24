@@ -27,10 +27,10 @@
         <a href="pages/about.html">About Aurevia</a>
         <a href="pages/our-approach.html">Our Approach</a>
         <a href="pages/contact.html">Contact Us</a>
-        <a class="btn btn--dark nav__cta-mobile" href="pages/contact.html">Let's Talk</a>
+        <a class="btn btn--dark nav__cta-mobile" href="pages/contact.html" data-popup-open>Let's Talk</a>
       </nav>
 
-      <a class="btn btn--dark nav__cta" href="pages/contact.html">Let's Talk</a>
+      <a class="btn btn--dark nav__cta" href="pages/contact.html" data-popup-open>Let's Talk</a>
 
       <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
@@ -54,7 +54,7 @@
           </p>
           <div class="hero__actions">
             <a href="pages/our-expertise.html" class="btn btn--light">Explore our expertise</a>
-            <a href="pages/contact.html" class="link-arrow">Discuss your requirements
+            <a href="pages/contact.html" class="link-arrow" data-popup-open>Discuss your requirements
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
@@ -180,7 +180,7 @@
         <p class="cta__eyebrow">LET'S FIND YOUR WAY FORWARD</p>
         <h2 class="cta__title">Your next chapter.<br />Starts with a conversation.</h2>
         <p class="cta__sub">Planning. Reporting. Data. Wherever your journey begins, let's explore what's possible with SAP.</p>
-        <a href="pages/contact.html" class="btn btn--light">Start a conversation</a>
+        <a href="pages/contact.html" class="btn btn--light" data-popup-open>Start a conversation</a>
       </div>
     </section>
   </main>
@@ -225,7 +225,7 @@
       <div class="footer__cta">
         <h4>Let's discuss your requirements</h4>
         <p>Business objective / SAP landscape<br />Project scope / Team needs / Timeline</p>
-        <a href="pages/contact.html" class="btn btn--light">Start a conversation</a>
+        <a href="pages/contact.html" class="btn btn--light" data-popup-open>Start a conversation</a>
       </div>
     </div>
 
@@ -242,6 +242,43 @@
       </button>
     </div>
   </footer>
+
+  <!-- ============ LET'S TALK POPUP ============ -->
+  <div class="modal" id="letsTalk" aria-hidden="true">
+    <div class="modal__overlay" data-popup-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="letsTalkTitle">
+      <button class="modal__close" type="button" data-popup-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <p class="modal__eyebrow">Aurevia / Get in touch</p>
+      <h2 class="modal__title" id="letsTalkTitle">Let's start<br />with your goals.</h2>
+      <p class="modal__lead">Tell us what you're working on and how we can help. You can also reach us at <a href="mailto:info@aureviacs.com">info@aureviacs.com</a>.</p>
+      <form class="modal__form" id="letsTalkForm" novalidate>
+        <label>Full name
+          <input type="text" name="name" placeholder="Enter your full name" required />
+        </label>
+        <label>Business email
+          <input type="email" name="email" placeholder="name@company.com" required />
+        </label>
+        <label>Area of interest
+          <select name="interest">
+            <option>SAP BPC</option>
+            <option>SAP Analytics Cloud (SAC)</option>
+            <option>Group Reporting</option>
+            <option>Datasphere</option>
+            <option>SAP BW</option>
+            <option>SAP PaPM</option>
+            <option>General enquiry</option>
+          </select>
+        </label>
+        <label>Requirement details (optional)
+          <textarea name="details" rows="4" placeholder="Share your goals, challenges or project details…"></textarea>
+        </label>
+        <button type="submit" class="btn btn--dark modal__submit">Send your enquiry</button>
+        <p class="modal__note" id="letsTalkNote" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
 
   <script src="assets/js/main.js" defer></script>
 </body>

@@ -418,9 +418,21 @@ h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -.01em; }
 .improve h2 span { color: var(--teal-600); }
 .improve p { margin-top: 16px; color: var(--text-soft); max-width: 40ch; }
 .improve .btn { margin-top: 28px; }
-.improve__list { list-style: none; padding: 0; display: grid; gap: 18px; }
-.improve__list li { position: relative; padding-left: 28px; color: var(--teal-850); font-size: 1.05rem; }
-.improve__list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--teal-600); }
+.improve__accent { display: block; width: 56px; height: 4px; border-radius: 2px; background: var(--grad-mint-text); margin-top: 18px; }
+.improve__list { list-style: none; padding: 0; display: grid; gap: 14px; }
+.improve__item {
+  position: relative; display: flex; align-items: center; gap: 16px; padding: 18px 22px; border-radius: 14px; overflow: hidden;
+  background: linear-gradient(180deg, #ffffff, #f5fafa); border: 1px solid rgba(12,47,56,.08);
+  box-shadow: 0 10px 30px -24px rgba(12,47,56,.5);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+}
+.improve__item::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--grad-mint-text); transform: scaleY(0); transform-origin: top; transition: transform .4s var(--ease); }
+.improve__item:hover { transform: translateX(6px); box-shadow: var(--shadow-soft); border-color: rgba(1,98,111,.25); }
+.improve__item:hover::before { transform: scaleY(1); }
+.improve__ic { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(145deg, var(--mint-100), #cfeee4); color: var(--teal-600); transition: transform .4s var(--ease); }
+.improve__item:hover .improve__ic { transform: scale(1.08) rotate(-4deg); }
+.improve__item .tx { color: var(--teal-850); font-size: 1.02rem; font-weight: 500; line-height: 1.4; }
 
 /* ---- Scenario (dark) ---- */
 .scenario { position: relative; background: var(--grad-hero); color: #fff; overflow: hidden; }

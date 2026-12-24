@@ -477,15 +477,39 @@ h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -.01em; }
 /* ---- Related expertise ---- */
 .related { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
 .related h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 700; color: var(--teal-850); }
+.related__accent { display: block; width: 56px; height: 4px; border-radius: 2px; background: var(--grad-mint-text); margin-top: 18px; }
 .related .btn { margin-top: 26px; }
 .related__cards { display: grid; gap: 20px; }
-.related__card { display: flex; align-items: center; gap: 22px; padding: 26px 30px; border-radius: var(--radius-sm); color: #fff; box-shadow: var(--shadow-soft); transition: transform .4s var(--ease); }
-.related__card:hover { transform: translateX(6px); }
-.related__card--1 { background: linear-gradient(120deg, #1f9f93, #0c2f38); }
-.related__card--2 { background: linear-gradient(120deg, #2b7fe0, #15385f); }
-.related__card .num { font-size: 2.6rem; font-weight: 800; opacity: .7; }
-.related__card .t { font-size: 1.3rem; font-weight: 700; }
-.related__card .s { font-size: .92rem; color: rgba(255,255,255,.8); }
+.related__card {
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: 22px;
+  padding: 30px 32px; border-radius: 18px; color: #fff; box-shadow: var(--shadow-soft);
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.related__card::before { /* corner glow */
+  content: ""; position: absolute; top: -45%; right: -8%; width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.3), transparent 65%); opacity: .45; transition: opacity .45s var(--ease);
+}
+.related__card::after { /* sheen sweep */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,.22) 50%, transparent 68%);
+  transform: translateX(-120%); transition: transform .8s var(--ease);
+}
+.related__card:hover { transform: translateY(-5px); box-shadow: var(--shadow-card); }
+.related__card:hover::before { opacity: .9; }
+.related__card:hover::after { transform: translateX(120%); }
+.related__card--1 { background: linear-gradient(120deg, #1f9f93 0%, #0c3a3f 72%); }
+.related__card--2 { background: linear-gradient(120deg, #2b7fe0 0%, #15385f 72%); }
+.related__num { position: relative; z-index: 1; font-size: 3rem; font-weight: 800; line-height: 1; letter-spacing: -.02em; flex: none;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.55); }
+.related__icon { position: relative; z-index: 1; width: 46px; height: 46px; border-radius: 12px; flex: none;
+  background: rgba(255,255,255,.16); display: grid; place-items: center; color: #fff; }
+.related__text { position: relative; z-index: 1; flex: 1; }
+.related__text .t { display: block; font-size: 1.3rem; font-weight: 700; }
+.related__text .s { font-size: .92rem; color: rgba(255,255,255,.82); }
+.related__arrow { position: relative; z-index: 1; width: 42px; height: 42px; border-radius: 50%; flex: none;
+  background: rgba(255,255,255,.18); display: grid; place-items: center; color: #fff;
+  opacity: 0; transform: translateX(-10px); transition: opacity .4s var(--ease), transform .4s var(--ease); }
+.related__card:hover .related__arrow { opacity: 1; transform: translateX(0); }
 
 /* ---- Final CTA band ---- */
 .ctaband { background: var(--grad-hero); color: #fff; }
@@ -507,3 +531,15 @@ h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -.01em; }
   .steps { grid-template-columns: 1fr; }
   .scenario__title { font-size: 1.7rem; }
 }
+
+/* =========================================================
+   SECTION BOTTOM PADDING — Home + BPC only (scoped via body class)
+   Exactly 50px bottom on every section, all breakpoints.
+   Carriers differ: some sections pad on the inner wrapper.
+   ========================================================= */
+body.aurevia-pad50 .hero__inner,
+body.aurevia-pad50 .focus,
+body.aurevia-pad50 .cta__inner,
+body.aurevia-pad50 .shero__inner,
+body.aurevia-pad50 .section,
+body.aurevia-pad50 .ctaband__inner { padding-bottom: 50px; }

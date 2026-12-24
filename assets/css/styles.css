@@ -585,3 +585,8 @@ body.aurevia-pad50 .ctaband__inner { padding-bottom: 50px; }
   filter: drop-shadow(0 22px 42px rgba(12,47,56,.22));
   transition: transform .6s var(--ease); }
 .stages-graphic:hover img { transform: scale(1.03) rotate(2deg); }
+
+/* ---- Q&A centered variant (BPC) ---- */
+.qa-head { text-align: center; }
+.qa-head .faq__sub { max-width: 60ch; margin-inline: auto; }
+.faq--center { margin-inline: auto; }

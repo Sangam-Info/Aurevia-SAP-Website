@@ -74,6 +74,17 @@
     go(0);
   });
 
+  /* ---- 3 Core Stages: sequential reveal on scroll into view ---- */
+  document.querySelectorAll("[data-stages]").forEach(function (el) {
+    if (!("IntersectionObserver" in window)) { el.classList.add("is-playing"); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-playing"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.3 });
+    io.observe(el);
+  });
+
   /* ---- FAQ accordion ---- */
   document.querySelectorAll(".faq__q").forEach(function (btn) {
     btn.addEventListener("click", function () {

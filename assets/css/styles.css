@@ -630,12 +630,13 @@ body.modal-open { overflow: hidden; }
 
 /* ---- Your Business Context — 4-card grid (BPC) ---- */
 .context-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: clamp(32px, 4vw, 52px); align-items: start; }
-.ctx-card { background: linear-gradient(155deg, #17525f, #0c3038); border: 1px solid rgba(185,243,228,.14);
-  border-radius: 18px; padding: clamp(24px, 3vw, 32px); color: #fff; box-shadow: var(--shadow-soft);
-  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease); }
-.ctx-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); border-color: rgba(185,243,228,.42); }
-.ctx-card h3 { font-size: clamp(1.15rem, 1.8vw, 1.35rem); font-weight: 700; color: var(--mint-300); margin-bottom: 0; }
-.ctx-card p { font-size: .95rem; color: var(--on-dark-soft); line-height: 1.6;
+.ctx-card { background: #ffffff; border: 1px solid rgba(12,47,56,.12);
+  border-radius: 18px; padding: clamp(24px, 3vw, 32px); color: var(--text);
+  box-shadow: 0 12px 32px -20px rgba(12,47,56,.4);
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease), background .45s var(--ease); }
+.ctx-card:hover { transform: translateY(-6px); box-shadow: 0 26px 54px -22px rgba(12,47,56,.42); border-color: rgba(1,98,111,.3); }
+.ctx-card h3 { font-size: clamp(1.15rem, 1.8vw, 1.35rem); font-weight: 700; color: var(--teal-850); margin-bottom: 0; }
+.ctx-card p { font-size: .95rem; color: var(--text-soft); line-height: 1.6;
   max-height: 0; opacity: 0; margin: 0; overflow: hidden;
   transition: max-height .5s var(--ease), opacity .4s var(--ease), margin-top .5s var(--ease); }
 .ctx-card:hover p, .ctx-card:focus-within p { max-height: 320px; opacity: 1; margin-top: 14px; }

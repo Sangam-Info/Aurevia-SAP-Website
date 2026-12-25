@@ -667,7 +667,7 @@ body.page-bpc .scenario.section { padding-top: 50px; }
 /* =========================================================
    HOME — ABOUT AUREVIA section
    ========================================================= */
-.about { padding: clamp(60px, 7vw, 100px) 0 50px; background: var(--paper); }
+.about { padding: 0 0 50px; background: var(--paper); }
 .about__inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 72px); align-items: center; }
 .about__card { position: relative; overflow: hidden; border-radius: 24px; background: var(--grad-hero); color: #fff;
   min-height: 420px; padding: clamp(36px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center;
@@ -692,7 +692,7 @@ body.page-bpc .scenario.section { padding-top: 50px; }
 /* =========================================================
    HOME — OUR APPROACH section
    ========================================================= */
-.approach { padding: clamp(60px, 7vw, 100px) 0 50px; background: var(--paper); }
+.approach { padding: 0 0 50px; background: var(--paper); }
 .approach__head { display: grid; grid-template-columns: 1.7fr 1fr; gap: 40px; align-items: end; margin-bottom: clamp(36px, 4vw, 56px); }
 .approach__head .eyebrow { display: block; margin-bottom: 14px; }
 .approach__title { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 700; color: var(--teal-850); letter-spacing: -.01em; }

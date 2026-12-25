@@ -195,7 +195,7 @@ h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -.01em; }
 /* =========================================================
    FOCUS / SERVICE CARDS
    ========================================================= */
-.focus { padding-block: clamp(64px, 8vw, 110px); background: var(--paper); }
+.focus { padding-top: 50px; background: var(--paper); }
 .focus__title {
   text-align: center; font-size: clamp(1.6rem, 3.2vw, 2.6rem); font-weight: 700;
   letter-spacing: .04em; color: var(--teal-850); margin-bottom: clamp(36px, 5vw, 64px);

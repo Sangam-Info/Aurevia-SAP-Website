@@ -655,3 +655,53 @@ body.page-bpc .section:has(.shared) { padding-top: 50px; }        /* A Shared Pl
 
 /* BPC: top padding for the illustrative scenario section */
 body.page-bpc .scenario.section { padding-top: 50px; }
+
+/* =========================================================
+   HOME — ABOUT AUREVIA section
+   ========================================================= */
+.about { padding: clamp(60px, 7vw, 100px) 0 50px; background: var(--paper); }
+.about__inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 72px); align-items: center; }
+.about__card { position: relative; overflow: hidden; border-radius: 24px; background: var(--grad-hero); color: #fff;
+  min-height: 420px; padding: clamp(36px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center;
+  box-shadow: var(--shadow-card); }
+.about__rings { position: absolute; right: -150px; bottom: -170px; width: 480px; height: 480px; border-radius: 50%;
+  background: radial-gradient(circle,
+    transparent 52%, rgba(255,255,255,.06) 52%, rgba(255,255,255,.06) 68%,
+    transparent 68%, transparent 76%, rgba(185,243,228,.10) 76%, rgba(185,243,228,.10) 85%, transparent 85%); }
+.about__words { position: relative; z-index: 1; font-size: clamp(2rem, 3.4vw, 2.9rem); font-weight: 800; line-height: 1.12; letter-spacing: -.01em; }
+.about__words .grad { background: var(--grad-mint-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.about__tag { position: relative; z-index: 1; margin-top: 26px; font-size: .74rem; letter-spacing: .22em; font-weight: 600; text-transform: uppercase; color: var(--mint-300); }
+.about__body .eyebrow { display: block; margin-bottom: 16px; }
+.about__title { font-size: clamp(1.8rem, 3.4vw, 2.8rem); font-weight: 700; color: var(--teal-850); letter-spacing: -.01em; }
+.about__title span { color: var(--teal-600); }
+.about__body p { margin-top: 18px; color: var(--text-soft); line-height: 1.75; max-width: 48ch; }
+.about__link { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; font-weight: 700; color: var(--teal-850);
+  text-decoration: underline; text-underline-offset: 6px; transition: gap .3s var(--ease), color .3s var(--ease); }
+.about__link svg { transition: transform .3s var(--ease); }
+.about__link:hover { color: var(--teal-600); gap: 14px; }
+.about__link:hover svg { transform: translateX(3px); }
+
+/* =========================================================
+   HOME — OUR APPROACH section
+   ========================================================= */
+.approach { padding: clamp(60px, 7vw, 100px) 0 50px; background: var(--paper); }
+.approach__head { display: grid; grid-template-columns: 1.7fr 1fr; gap: 40px; align-items: end; margin-bottom: clamp(36px, 4vw, 56px); }
+.approach__head .eyebrow { display: block; margin-bottom: 14px; }
+.approach__title { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 700; color: var(--teal-850); letter-spacing: -.01em; }
+.approach__title span { color: var(--teal-600); }
+.approach__intro { color: var(--text-soft); line-height: 1.75; max-width: 34ch; }
+.approach__steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 56px); }
+.approach__step { border-top: 1px solid rgba(12,47,56,.14); padding-top: 28px; }
+.approach__step .eyebrow { display: block; margin-bottom: 16px; }
+.approach__step h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); font-weight: 700; color: var(--teal-850); margin-bottom: 12px; line-height: 1.2; }
+.approach__step p { color: var(--text-soft); line-height: 1.75; }
+
+@media (max-width: 1040px) {
+  .about__inner { grid-template-columns: 1fr; }
+  .approach__head { grid-template-columns: 1fr; gap: 18px; align-items: start; }
+}
+@media (max-width: 760px) {
+  .approach__steps { grid-template-columns: 1fr; gap: 0; }
+  .approach__step { border-top: 1px solid rgba(12,47,56,.14); padding-top: 24px; padding-bottom: 24px; }
+  .approach__step:last-child { padding-bottom: 0; }
+}

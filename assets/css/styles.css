@@ -87,13 +87,17 @@ h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -.01em; }
 .btn--light:hover { transform: translateY(-2px); background: #fff; box-shadow: 0 20px 44px -16px rgba(17,63,76,.6); }
 
 .link-arrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 5px;
-  transition: gap .3s var(--ease), color .3s var(--ease);
+  display: inline-flex; align-items: center; gap: 12px;
+  font-weight: 600; color: #fff; text-decoration: none;
+  transition: color .3s var(--ease);
 }
-.link-arrow svg { transition: transform .3s var(--ease); }
+.link-arrow svg {
+  box-sizing: border-box; width: 38px; height: 38px; padding: 9px; border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,.4);
+  transition: background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease), transform .35s var(--ease);
+}
 .link-arrow:hover { color: var(--mint-300); }
-.link-arrow:hover svg { transform: translateX(4px); }
+.link-arrow:hover svg { background: var(--mint-300); border-color: var(--mint-300); color: var(--ink); transform: translateX(4px); }
 
 /* =========================================================
    NAV
@@ -631,5 +635,19 @@ body.modal-open { overflow: hidden; }
   transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease); }
 .ctx-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); border-color: rgba(185,243,228,.42); }
 .ctx-card h3 { font-size: clamp(1.15rem, 1.8vw, 1.35rem); font-weight: 700; color: var(--mint-300); margin-bottom: 12px; }
-.ctx-card p { font-size: .95rem; color: var(--on-dark-soft); line-height: 1.6; }
+.ctx-card p { font-size: .95rem; color: var(--on-dark-soft); line-height: 1.6;
+  opacity: 0; transform: translateY(12px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.ctx-card:hover p, .ctx-card:focus-within p { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .ctx-card p { transition: opacity .2s; transform: none; } }
 @media (max-width: 760px) { .context-grid { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   BPC PAGE — precise section spacing (scoped, other pages unaffected)
+   Default: padding-top 0, padding-bottom 60px on every section.
+   Exceptions: Business Context & Shared Plan get padding-top 50px.
+   ========================================================= */
+body.page-bpc .section { padding-top: 0; padding-bottom: 60px; }
+body.page-bpc .shero__inner { padding-bottom: 60px; }
+body.page-bpc .ctaband__inner { padding-bottom: 60px; }
+body.page-bpc .section:has(.context-grid) { padding-top: 50px; }  /* Your Business Context */
+body.page-bpc .section:has(.shared) { padding-top: 50px; }        /* A Shared Plan – Clear Responsibilities */

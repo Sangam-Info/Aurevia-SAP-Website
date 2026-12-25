@@ -4,6 +4,11 @@
 (function () {
   "use strict";
 
+  /* ---- Always open at the top on load/refresh (prevents reveal animations
+          from being caught mid-flight when the browser restores scroll) ---- */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.addEventListener("beforeunload", function () { window.scrollTo(0, 0); });
+
   /* ---- Sticky nav shadow on scroll ---- */
   var nav = document.getElementById("nav");
   var onScroll = function () {
@@ -33,9 +38,9 @@
 
   /* ---- Scroll reveal ---- */
   var revealEls = document.querySelectorAll("[data-reveal]");
-  if ("IntersectionObserver" in window && revealEls.length) {
+  if (revealEls.length && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry, i) {
+      entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           var el = entry.target;
           // small stagger for siblings in the same grid
@@ -45,7 +50,37 @@
         }
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-    revealEls.forEach(function (el) { io.observe(el); });
+
+    var revealStarted = false;
+    function startReveal() {
+      if (revealStarted) return;
+      revealStarted = true;
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) {
+          // already in view on load/refresh -> show instantly, no fade-in flash
+          el.style.transition = "none";
+          el.classList.add("is-visible");
+        } else {
+          io.observe(el); // below the fold -> animate on scroll
+        }
+      });
+      // restore transitions on the next frame so scroll-in animation still works
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          revealEls.forEach(function (el) { el.style.transition = ""; });
+        });
+      });
+    }
+
+    // run only after the browser has restored scroll position (which happens after load)
+    requestAnimationFrame(function () { requestAnimationFrame(startReveal); });
+    window.addEventListener("load", startReveal);
+    // safety net: never leave anything hidden
+    setTimeout(function () {
+      revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+    }, 1600);
   } else {
     revealEls.forEach(function (el) { el.classList.add("is-visible"); });
   }

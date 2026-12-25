@@ -623,3 +623,13 @@ body.aurevia-pad50 .ctaband__inner { padding-bottom: 50px; }
 .modal__note { font-size: .88rem; color: var(--teal-600); text-align: center; margin-top: 2px; }
 body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .modal, .modal__dialog { transition: none; } }
+
+/* ---- Your Business Context — 4-card grid (BPC) ---- */
+.context-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: clamp(32px, 4vw, 52px); }
+.ctx-card { background: linear-gradient(155deg, #17525f, #0c3038); border: 1px solid rgba(185,243,228,.14);
+  border-radius: 18px; padding: clamp(24px, 3vw, 32px); color: #fff; box-shadow: var(--shadow-soft);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease); }
+.ctx-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); border-color: rgba(185,243,228,.42); }
+.ctx-card h3 { font-size: clamp(1.15rem, 1.8vw, 1.35rem); font-weight: 700; color: var(--mint-300); margin-bottom: 12px; }
+.ctx-card p { font-size: .95rem; color: var(--on-dark-soft); line-height: 1.6; }
+@media (max-width: 760px) { .context-grid { grid-template-columns: 1fr; } }

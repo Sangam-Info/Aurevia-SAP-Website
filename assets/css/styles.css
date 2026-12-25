@@ -222,22 +222,24 @@ h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -.01em; }
 .card__body { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px; }
 .card__title { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 700; margin-bottom: 10px; }
 .card__text { font-size: .92rem; color: rgba(255,255,255,.82); max-width: 42ch; }
-.card__cta {
-  display: inline-flex; align-items: center; gap: 7px; margin-top: 16px;
-  font-weight: 600; font-size: .9rem; color: var(--mint-300);
-  opacity: 0; transform: translateY(8px); transition: opacity .4s var(--ease), transform .4s var(--ease), gap .3s var(--ease);
-}
 .card__full {
   color: var(--mint-300); font-size: .95rem; font-weight: 600; line-height: 1.35;
   max-height: 0; margin: 0; opacity: 0; overflow: hidden; transform: translateY(-6px);
   transition: opacity .45s var(--ease), max-height .5s var(--ease), transform .45s var(--ease), margin .45s var(--ease);
 }
+/* hover: blur the top ~half to show a soft image; bottom half stays as-is (text area) */
+.card::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 52%; z-index: -1;
+  opacity: 0; transition: opacity .45s var(--ease);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  background: linear-gradient(to bottom, rgba(6,24,30,.18) 0%, rgba(6,24,30,.08) 70%, rgba(6,24,30,0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
 .card:hover { transform: translateY(-8px); box-shadow: var(--shadow-card); }
-.card:hover .card__img { transform: scale(1.1); filter: blur(5px) brightness(.58); }
-.card:hover::after { background: linear-gradient(180deg, rgba(8,30,37,.78), rgba(6,24,30,.92)); }
+.card:hover .card__img { transform: scale(1.06); }
+.card:hover::before { opacity: 1; }
 .card:hover .card__full { opacity: 1; max-height: 80px; margin-bottom: 10px; transform: translateY(0); }
-.card:hover .card__cta { opacity: 1; transform: translateY(0); gap: 12px; }
-@media (prefers-reduced-motion: reduce) { .card:hover .card__img { filter: brightness(.58); } }
 
 /* =========================================================
    CTA HERO

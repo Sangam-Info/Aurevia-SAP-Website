@@ -705,3 +705,16 @@ body.page-bpc .scenario.section { padding-top: 50px; }
   .approach__step { border-top: 1px solid rgba(12,47,56,.14); padding-top: 24px; padding-bottom: 24px; }
   .approach__step:last-child { padding-bottom: 0; }
 }
+
+/* =========================================================
+   SAC hero — insight mockup image
+   ========================================================= */
+.shero__mock { width: 100%; max-width: 560px; height: auto; display: block; margin-left: auto;
+  filter: drop-shadow(0 28px 55px rgba(0, 0, 0, .38)); animation: floaty 6s ease-in-out infinite; }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@media (max-width: 980px) { .shero__mock { margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce) { .shero__mock { animation: none; } }
+
+/* 3-step scenario variant */
+.steps--3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 760px) { .steps--3 { grid-template-columns: 1fr; } }

@@ -51,7 +51,31 @@
         </div>
 
         <div class="shero__visual" data-reveal>
-          <img class="shero__mock" src="../assets/images/hero/datasphere-hero.png" alt="Datasphere model — Business context, Business data, Cloud data, SAP data and other sources connecting into a central cube of trusted data, ready for insight." />
+          <div class="dsviz" role="img" aria-label="Datasphere model — Business context, Business data, Cloud data, SAP data and other sources connecting into a central cube of trusted data, ready for insight.">
+            <svg class="dsviz__flow" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="150" y1="72" x2="150" y2="118" />
+              <line x1="150" y1="228" x2="150" y2="182" />
+              <path d="M66 100 L138 142" /><path d="M234 100 L162 142" />
+              <path d="M66 200 L138 158" /><path d="M234 200 L162 158" />
+              <circle class="dsviz__dot" cx="102" cy="121" r="4" /><circle class="dsviz__dot" cx="198" cy="121" r="4" />
+              <circle class="dsviz__dot" cx="102" cy="179" r="4" /><circle class="dsviz__dot" cx="198" cy="179" r="4" />
+            </svg>
+            <div class="dsviz__cube">
+              <svg class="dsviz__cubeimg" viewBox="0 0 120 120" aria-hidden="true">
+                <defs><linearGradient id="dsCubeTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9f3e4" /><stop offset="1" stop-color="#5fd3b4" /></linearGradient></defs>
+                <polygon class="dsviz__cube-top" points="60,18 102,42 60,66 18,42" />
+                <polygon class="dsviz__cube-l" points="18,42 60,66 60,108 18,84" />
+                <polygon class="dsviz__cube-r" points="102,42 60,66 60,108 102,84" />
+              </svg>
+              <span class="dsviz__tlabel">Trusted data</span>
+            </div>
+            <span class="dsviz__node dsviz__node--wide dsviz__node--bc">Business context</span>
+            <span class="dsviz__node dsviz__node--bd"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM4 6.5l8 4.5 8-4.5M12 11v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Business data</span>
+            <span class="dsviz__node dsviz__node--cd"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM4 6.5l8 4.5 8-4.5M12 11v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Cloud data</span>
+            <span class="dsviz__node dsviz__node--sd"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM4 6.5l8 4.5 8-4.5M12 11v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>SAP data</span>
+            <span class="dsviz__node dsviz__node--os"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM4 6.5l8 4.5 8-4.5M12 11v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Other sources</span>
+            <span class="dsviz__node dsviz__node--wide dsviz__node--ri">Ready for insight</span>
+          </div>
         </div>
       </div>
     </section>
@@ -173,7 +197,7 @@
           <p class="shared__list">Requirements summary · Solution design · Configured models · Test evidence · Operating documentation · User handover</p>
         </div>
         <div class="stages-graphic" data-reveal>
-          <img src="../assets/images/3-core-stages.png" alt="Three core stages around a central hub: Discover and scope, Design and validate, and Deliver and enable" />
+          <img src="../assets/images/ds-core-stages.png" alt="Three core stages: Discover and scope, Design and validate, and Deliver and enable" />
         </div>
       </div>
     </section>

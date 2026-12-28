@@ -888,6 +888,23 @@ body.page-bpc .scenario.section { padding-top: 50px; }
   .dsviz__dot { opacity: 1; }
 }
 
+/* ---- SAP BW hero: layered foundation ---- */
+.bwviz { position: relative; width: 100%; max-width: 560px; height: 400px; margin-left: auto; animation: floaty 6s ease-in-out infinite; }
+.bwviz__stack { position: absolute; left: 50%; top: 24px; width: 300px; height: 300px; transform: translateX(-50%); overflow: visible; }
+.bwviz__slab { opacity: 0; transform-box: fill-box; transform-origin: center; animation: fade .6s ease var(--d, .3s) both; }
+.bwviz__grid { stroke: rgba(185, 243, 228, .22); stroke-width: 1; }
+.bwviz__conn { stroke: rgba(134, 227, 197, .6); stroke-width: 2; stroke-dasharray: 3 4; stroke-dashoffset: 60; animation: draw 1s linear 1.9s forwards; }
+.bwviz__node { position: absolute; left: calc(50% - 7px); top: 10px; width: 14px; height: 14px; border-radius: 50%; background: var(--mint-300); box-shadow: 0 0 0 5px rgba(134, 227, 197, .18); opacity: 0; animation: pop .5s var(--ease) 1.8s forwards; z-index: 3; }
+.bwviz__float { position: absolute; z-index: 4; padding: 13px 20px; border-radius: 15px; background: rgba(8, 32, 40, .92); border: 1px solid rgba(185, 243, 228, .16); box-shadow: 0 18px 40px rgba(0, 0, 0, .42); color: #fff; font-weight: 700; font-size: .92rem; opacity: 0; animation: floatCard .6s var(--ease) both; }
+.bwviz__float--a { top: 52px; right: 0; animation-delay: 1s; }
+.bwviz__float--m { top: 212px; left: 0; animation-delay: 1.2s; }
+.bwviz__float--s { bottom: 40px; right: 6px; animation-delay: 1.4s; }
+@media (max-width: 980px) { .bwviz { margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .bwviz, .bwviz__slab, .bwviz__float, .bwviz__node { animation: none; opacity: 1; }
+  .bwviz__conn { animation: none; stroke-dashoffset: 0; }
+}
+
 /* 3-step scenario variant */
 .steps--3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 760px) { .steps--3 { grid-template-columns: 1fr; } }

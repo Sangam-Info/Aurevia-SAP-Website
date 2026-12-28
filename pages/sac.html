@@ -51,7 +51,42 @@
         </div>
 
         <div class="shero__visual" data-reveal>
-          <img class="shero__mock" src="../assets/images/hero/sac-hero.png" alt="SAP Analytics Cloud insight panel — a rising performance trend line, a live-insight status gauge, and the cues See what matters and Explore. Decide. Act." />
+          <div class="sacviz" role="img" aria-label="Insight into action — a rising performance trend line, a live-insight status gauge, and the cues See what matters and Explore. Decide. Act.">
+            <span class="sacviz__float sacviz__float--top">See what matters</span>
+            <div class="sacviz__card">
+              <p class="sacviz__title">INSIGHT INTO ACTION</p>
+              <div class="sacviz__body">
+                <div class="sacviz__chart">
+                  <svg class="sacviz__svg" viewBox="0 0 300 180" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="sacGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#9fefc4" stop-opacity=".38" />
+                        <stop offset="1" stop-color="#9fefc4" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <line class="sacviz__grid" x1="0" y1="45" x2="300" y2="45" />
+                    <line class="sacviz__grid" x1="0" y1="90" x2="300" y2="90" />
+                    <line class="sacviz__grid" x1="0" y1="135" x2="300" y2="135" />
+                    <polygon class="sacviz__area" points="8,150 62,118 104,132 152,78 200,96 248,54 292,38 292,180 8,180" />
+                    <polyline class="sacviz__line" points="8,150 62,118 104,132 152,78 200,96 248,54 292,38" />
+                    <circle class="sacviz__dot" cx="152" cy="78" r="4.5" />
+                    <circle class="sacviz__dot" cx="292" cy="38" r="4.5" />
+                  </svg>
+                </div>
+                <div class="sacviz__gauge">
+                  <div class="sacviz__ring">
+                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                      <circle class="sacviz__ring-bg" cx="50" cy="50" r="40" />
+                      <circle class="sacviz__ring-fg" cx="50" cy="50" r="40" />
+                    </svg>
+                    <span class="sacviz__check"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                  </div>
+                  <span class="sacviz__glabel">Live insight</span>
+                </div>
+              </div>
+            </div>
+            <span class="sacviz__float sacviz__float--btm"><span class="sacviz__bdot"></span>Explore. Decide. Act.</span>
+          </div>
         </div>
       </div>
     </section>
@@ -173,7 +208,7 @@
           <p class="shared__list">Requirements summary · Solution design · Configured models · Test evidence · Operating documentation · User handover</p>
         </div>
         <div class="stages-graphic" data-reveal>
-          <img src="../assets/images/3-core-stages.png" alt="Three core stages around a central hub: Discover and scope, Design and validate, and Deliver and enable" />
+          <img src="../assets/images/sac-core-stages.png" alt="Three stages: Discover and scope, Design and validate, and Deliver and enable" />
         </div>
       </div>
     </section>

@@ -821,3 +821,29 @@ body.page-bpc .scenario.section { padding-top: 50px; }
   .about__card::after { display: none; }
   .approach__step.is-visible::after { animation: none; opacity: 1; }
 }
+
+/* =========================================================
+   Service pages (SAC / BPC) — extra premium motion
+   ========================================================= */
+/* Scenario steps: accent line draws in + icon pop on hover */
+.step { position: relative; overflow: hidden; }
+.step::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--mint-300), var(--teal-600));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1);
+}
+.step:hover::before { transform: scaleX(1); }
+.step__icon { transition: transform .4s var(--ease), background .4s var(--ease); }
+.step:hover .step__icon { transform: scale(1.1); background: rgba(185, 243, 228, .22); }
+
+/* Stages diagram: gentle float (container) + clean zoom on hover (image) */
+.stages-graphic { animation: floatY 7s ease-in-out infinite; }
+.stages-graphic img { transition: transform .5s var(--ease); }
+.stages-graphic:hover img { transform: scale(1.04); }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .stages-graphic { animation: none; }
+  .step::before { display: none; }
+}

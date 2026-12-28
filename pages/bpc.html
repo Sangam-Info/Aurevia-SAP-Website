@@ -51,7 +51,29 @@
         </div>
 
         <div class="shero__visual" data-reveal>
-          <img class="shero__mock" src="../assets/images/hero/bpc-hero.png" alt="Planning and consolidation view — a Plan with confidence bar chart rising toward a scenario trend, with Build scenarios and Connected planning cues." />
+          <div class="planviz" role="img" aria-label="Plan with confidence — a bar chart rising toward a scenario trend line, with Build scenarios and Connected planning cues.">
+            <span class="planviz__float planviz__float--top">Build scenarios</span>
+            <div class="planviz__card">
+              <p class="planviz__title">PLAN WITH CONFIDENCE</p>
+              <div class="planviz__plot">
+                <i class="planviz__grid" aria-hidden="true"></i>
+                <span class="planviz__bar" style="--h:36%"></span>
+                <span class="planviz__bar" style="--h:50%"></span>
+                <span class="planviz__bar" style="--h:44%"></span>
+                <span class="planviz__bar" style="--h:66%"></span>
+                <span class="planviz__bar" style="--h:78%"></span>
+                <span class="planviz__bar planviz__bar--hi" style="--h:96%"></span>
+                <svg class="planviz__trend" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true">
+                  <polyline points="18,122 72,94 122,104 176,58 226,70 282,18" />
+                </svg>
+              </div>
+              <span class="planviz__actual">Actual</span>
+            </div>
+            <span class="planviz__float planviz__float--btm">
+              <span class="planviz__check"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="planviz__ctxt"><b>Connected</b>planning</span>
+            </span>
+          </div>
         </div>
       </div>
     </section>

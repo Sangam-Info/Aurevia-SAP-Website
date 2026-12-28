@@ -214,14 +214,9 @@ h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -.01em; }
   width: 100%; height: 100%; object-fit: cover;
   transition: transform .6s var(--ease), filter .5s var(--ease);
 }
-/* keep the image bright at the top, darken only the bottom so the text stays readable on any image */
-.card::after {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(8,32,40,0) 38%, rgba(8,32,40,.55) 62%, rgba(8,32,40,.92) 100%);
-}
 .card__body { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px; }
-.card__title { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 700; margin-bottom: 10px; }
-.card__text { font-size: .92rem; color: rgba(255,255,255,.82); max-width: 42ch; }
+.card__title { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 700; margin-bottom: 10px; text-shadow: 0 2px 6px rgba(0,0,0,.6), 0 1px 2px rgba(0,0,0,.55); }
+.card__text { font-size: .92rem; color: rgba(255,255,255,.82); max-width: 42ch; text-shadow: 0 1px 4px rgba(0,0,0,.65); }
 
 /* =========================================================
    CTA HERO

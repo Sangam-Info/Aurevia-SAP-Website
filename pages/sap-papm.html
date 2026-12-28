@@ -51,7 +51,21 @@
         </div>
 
         <div class="shero__visual" data-reveal>
-          <img class="shero__mock" src="../assets/images/hero/sap-papm-hero.png" alt="Profitability model — costs, revenue and drivers flowing through a central engine out to products, services, customers and channels to see profitability clearly." />
+          <div class="pmviz" role="img" aria-label="Profitability model — costs, revenue and drivers flowing through a central engine out to products, services, customers and channels to see profitability clearly.">
+            <svg class="pmviz__flow" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="pmBand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5fd3b4" stop-opacity=".45" /><stop offset="1" stop-color="#9fe07a" stop-opacity=".32" /></linearGradient></defs>
+              <path class="pmviz__band" d="M70 80 C150 80 150 180 240 188" />
+              <path class="pmviz__band" d="M70 192 C150 192 150 92 240 84" />
+              <path class="pmviz__band" d="M70 136 C140 136 160 132 240 136" />
+            </svg>
+            <div class="pmviz__cube"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM4 6.5l8 4.5 8-4.5M12 11v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+            <span class="pmviz__card pmviz__card--costs"><b>Costs</b><i class="pmviz__ul pmviz__ul--teal"></i></span>
+            <span class="pmviz__card pmviz__card--rev"><b>Revenue</b><i class="pmviz__ul pmviz__ul--teal"></i></span>
+            <span class="pmviz__card pmviz__card--drv"><b>Drivers</b><i class="pmviz__ul pmviz__ul--green"></i></span>
+            <span class="pmviz__card pmviz__card--prod"><b>Products</b><span class="pmviz__sub">&amp; services</span></span>
+            <span class="pmviz__card pmviz__card--cust"><b>Customers</b><span class="pmviz__sub">&amp; channels</span></span>
+            <span class="pmviz__card pmviz__card--see"><b>See profitability clearly</b></span>
+          </div>
         </div>
       </div>
     </section>
@@ -181,7 +195,7 @@
           <p class="shared__list">Requirements summary · Solution design · Configured models · Test evidence · Operating documentation · User handover</p>
         </div>
         <div class="stages-graphic" data-reveal>
-          <img src="../assets/images/3-core-stages.png" alt="Three core stages around a central hub: Discover and scope, Design and validate, and Deliver and enable" />
+          <img src="../assets/images/papm-core-stages.png" alt="Three core stages: Discover and scope, Design and validate, and Deliver and enable" />
         </div>
       </div>
     </section>

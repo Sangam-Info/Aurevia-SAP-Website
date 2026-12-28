@@ -745,3 +745,78 @@ body.page-bpc .scenario.section { padding-top: 50px; }
 /* 3-step scenario variant */
 .steps--3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 760px) { .steps--3 { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   HOME — About & Approach: creative enhancements (visual only)
+   ========================================================= */
+/* About card — depth, motion, hover lift */
+.about__card { transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.about__card::before {
+  content: ""; position: absolute; left: -70px; top: -90px; width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(185,243,228,.22), transparent 70%);
+  z-index: 0; animation: aboutGlow 9s ease-in-out infinite;
+}
+.about__rings { animation: aboutSpin 60s linear infinite; }
+.about .about__card:hover { transform: translateY(-6px); box-shadow: 0 32px 72px rgba(8,32,40,.34); }
+.about__words, .about__tag { position: relative; z-index: 1; }
+.about__words .grad { background-size: 220% auto; animation: aboutShimmer 7s linear infinite; }
+@keyframes aboutSpin { to { transform: rotate(360deg); } }
+@keyframes aboutGlow { 0%, 100% { transform: translate(0, 0); opacity: .9; } 50% { transform: translate(22px, 16px); opacity: .55; } }
+@keyframes aboutShimmer { to { background-position: 220% center; } }
+
+/* Approach steps — ghost number, accent line that draws in, hover lift */
+.approach__step { position: relative; overflow: hidden; transition: transform .4s var(--ease); }
+.approach__step::before {
+  content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 100%;
+  background: linear-gradient(90deg, var(--mint-300), var(--teal-600));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .6s cubic-bezier(.16, 1, .3, 1);
+}
+.approach__step.is-visible::before { transform: scaleX(1); }
+.approach__step::after {
+  position: absolute; right: 4px; top: 8px; font-size: 4rem; font-weight: 800; line-height: 1;
+  color: rgba(12, 47, 56, .05); pointer-events: none; z-index: 0;
+  transition: color .4s var(--ease);
+}
+.approach__step:nth-child(1)::after { content: "01"; }
+.approach__step:nth-child(2)::after { content: "02"; }
+.approach__step:nth-child(3)::after { content: "03"; }
+.approach__step > * { position: relative; z-index: 1; }
+.approach__step:hover { transform: translateY(-4px); }
+.approach__step:hover::after { color: rgba(43, 155, 245, .12); }
+
+/* About card — light sweep on hover (text kept above it) */
+.about__words, .about__tag { z-index: 2; }
+.about__card::after {
+  content: ""; position: absolute; top: 0; left: 0; width: 55%; height: 100%; z-index: 1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.16), transparent);
+  transform: translateX(-200%) skewX(-18deg);
+  transition: transform 1s var(--ease);
+}
+.about .about__card:hover::after { transform: translateX(320%) skewX(-18deg); }
+/* About link — underline draws in on hover */
+.about__link { position: relative; }
+.about__link::after {
+  content: ""; position: absolute; left: 0; bottom: -3px; height: 2px; width: 100%;
+  background: var(--teal-600); transform: scaleX(0); transform-origin: left;
+  transition: transform .4s var(--ease);
+}
+.about__link:hover::after { transform: scaleX(1); }
+
+/* Approach — number drops in on reveal; heading underline grows on hover */
+.approach__step::after { opacity: 0; }
+.approach__step.is-visible::after { animation: numberDrop .7s cubic-bezier(.16, 1, .3, 1) .2s forwards; }
+@keyframes numberDrop { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+.approach__step h3 {
+  background-image: linear-gradient(var(--teal-600), var(--teal-600));
+  background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 2px;
+  transition: background-size .45s var(--ease), color .3s var(--ease);
+}
+.approach__step:hover h3 { background-size: 100% 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .about__rings, .about__card::before, .about__words .grad { animation: none; }
+  .about .about__card:hover, .approach__step:hover { transform: none; }
+  .about__card::after { display: none; }
+  .approach__step.is-visible::after { animation: none; opacity: 1; }
+}

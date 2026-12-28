@@ -51,7 +51,28 @@
         </div>
 
         <div class="shero__visual" data-reveal>
-          <img class="shero__mock" src="../assets/images/hero/group-reporting-hero.png" alt="Group reporting view — Entity A, Entity B and Entity C flowing into one aligned Group View marked Aligned. Consolidated." />
+          <div class="grviz" role="img" aria-label="Group reporting — Entity A, Entity B and Entity C consolidating into one aligned Group View marked Aligned. Consolidated.">
+            <span class="grviz__float grviz__float--one">One close</span>
+            <div class="grviz__top">
+              <svg class="grviz__flow" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M50 50 C50 92 150 78 150 104" />
+                <path d="M150 16 L150 104" />
+                <path d="M250 50 C250 92 150 78 150 104" />
+              </svg>
+              <span class="grviz__ent grviz__ent--a"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g></svg>Entity A</span>
+              <span class="grviz__ent grviz__ent--b"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g></svg>Entity B</span>
+              <span class="grviz__ent grviz__ent--c"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g></svg>Entity C</span>
+              <span class="grviz__node"></span>
+            </div>
+            <div class="grviz__group">
+              <span class="grviz__glabel">GROUP VIEW</span>
+              <div class="grviz__grow">
+                <span class="grviz__chain"></span><span class="grviz__chain"></span><span class="grviz__chain"></span>
+                <span class="grviz__check"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <span class="grviz__gtxt">Aligned. Consolidated.</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -181,7 +202,7 @@
           <p class="shared__list">Requirements summary · Solution design · Configured models · Test evidence · Operating documentation · User handover</p>
         </div>
         <div class="stages-graphic" data-reveal>
-          <img src="../assets/images/3-core-stages.png" alt="Three core stages around a central hub: Discover and scope, Design and validate, and Deliver and enable" />
+          <img src="../assets/images/gr-core-stages.png" alt="Three core stages: Discover and scope, Design and validate, and Deliver and enable" />
         </div>
       </div>
     </section>

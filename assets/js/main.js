@@ -171,9 +171,11 @@
     }
   }
 
-  /* ---- Focus cards: click reveals the #20586C panel (slides bottom -> top) ---- */
+  /* ---- Focus cards: touch devices reveal the #20586C panel on tap
+          (desktop/pointer devices use the CSS :hover rule instead) ---- */
   var focusCards = Array.prototype.slice.call(document.querySelectorAll(".focus .card"));
-  if (focusCards.length) {
+  var isTouch = !(window.matchMedia && window.matchMedia("(hover: hover)").matches);
+  if (focusCards.length && isTouch) {
     focusCards.forEach(function (card) {
       card.setAttribute("aria-expanded", "false");
       card.addEventListener("click", function (e) {

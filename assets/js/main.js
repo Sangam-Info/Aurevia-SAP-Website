@@ -170,4 +170,29 @@
       });
     }
   }
+
+  /* ---- Focus cards: click reveals the #20586C panel (slides bottom -> top) ---- */
+  var focusCards = Array.prototype.slice.call(document.querySelectorAll(".focus .card"));
+  if (focusCards.length) {
+    focusCards.forEach(function (card) {
+      card.setAttribute("aria-expanded", "false");
+      card.addEventListener("click", function (e) {
+        if (!card.classList.contains("is-open")) {
+          e.preventDefault(); // first click reveals the panel instead of navigating
+          focusCards.forEach(function (c) {
+            if (c !== card) { c.classList.remove("is-open"); c.setAttribute("aria-expanded", "false"); }
+          });
+          card.classList.add("is-open");
+          card.setAttribute("aria-expanded", "true");
+        }
+        // if already open, let the click follow the link to the service page
+      });
+    });
+    // clicking anywhere outside the cards closes the open panel
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".focus .card")) {
+        focusCards.forEach(function (c) { c.classList.remove("is-open"); c.setAttribute("aria-expanded", "false"); });
+      }
+    });
+  }
 })();

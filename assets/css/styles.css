@@ -847,3 +847,48 @@ body.page-bpc .scenario.section { padding-top: 50px; }
   .stages-graphic { animation: none; }
   .step::before { display: none; }
 }
+
+/* =========================================================
+   Group Reporting hero — entities -> group view mockup
+   ========================================================= */
+.gr-mock {
+  position: relative; max-width: 560px; margin-left: auto; padding: 26px 24px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(23,73,90,.6), rgba(12,47,56,.5));
+  border: 1px solid rgba(185,243,228,.16);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255,255,255,.08);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  animation: floaty 6s ease-in-out infinite;
+}
+.gr-mock__chip {
+  position: absolute; top: -14px; right: 24px; background: rgba(8,32,40,.85);
+  border: 1px solid rgba(185,243,228,.25); color: var(--mint-300);
+  font-size: .72rem; font-weight: 600; letter-spacing: .06em; padding: 8px 14px; border-radius: 999px;
+}
+.gr-mock__label { font-size: .72rem; letter-spacing: .16em; color: var(--on-dark-soft); font-weight: 600; margin-bottom: 18px; }
+.gr-mock__entities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.gr-ent {
+  display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 6px;
+  border-radius: 12px; background: rgba(8,32,40,.5); border: 1px solid rgba(185,243,228,.18);
+  color: #eafaf6; font-size: .82rem; font-weight: 600;
+}
+.gr-ent::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--mint-300); flex: none; }
+.gr-mock__flow { width: 100%; height: 50px; display: block; }
+.gr-mock__flow path { fill: none; stroke: rgba(185,243,228,.45); stroke-width: 2; stroke-dasharray: 4 5; }
+.gr-mock__group {
+  display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(47,131,159,.3), rgba(24,73,90,.42));
+  border: 1px solid rgba(185,243,228,.22);
+}
+.gr-mock__hub {
+  width: 46px; height: 46px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: rgba(185,243,228,.15); color: var(--mint-300); box-shadow: 0 0 0 5px rgba(185,243,228,.08);
+}
+.gr-mock__gtext { display: flex; flex-direction: column; }
+.gr-mock__gtitle { font-size: .72rem; letter-spacing: .14em; color: var(--mint-300); font-weight: 700; }
+.gr-mock__gsub { font-size: 1.05rem; color: #fff; font-weight: 700; margin-top: 2px; }
+@media (max-width: 980px) { .gr-mock { margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce) { .gr-mock { animation: none; } }
+
+/* Datasphere hero mockup — 4 data sources in a 2x2 grid */
+.gr-mock--data .gr-mock__entities { grid-template-columns: repeat(2, 1fr); }

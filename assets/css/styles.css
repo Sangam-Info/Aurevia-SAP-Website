@@ -892,3 +892,18 @@ body.page-bpc .scenario.section { padding-top: 50px; }
 
 /* Datasphere hero mockup — 4 data sources in a 2x2 grid */
 .gr-mock--data .gr-mock__entities { grid-template-columns: repeat(2, 1fr); }
+
+/* SAP BW hero mockup — layered "dependable foundation" stack */
+.bw-stack { display: flex; flex-direction: column; gap: 10px; }
+.bw-layer {
+  display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 12px;
+  background: rgba(8,32,40,.5); border: 1px solid rgba(185,243,228,.18);
+  color: #eafaf6; font-size: .92rem; font-weight: 600;
+}
+.bw-layer:nth-child(1) { margin: 0 26px; opacity: .82; }
+.bw-layer:nth-child(2) { margin: 0 13px; opacity: .92; }
+.bw-layer--base {
+  background: linear-gradient(135deg, rgba(47,131,159,.32), rgba(24,73,90,.44));
+  border-color: rgba(185,243,228,.3); color: #fff; font-weight: 700;
+}
+.bw-layer--base svg { color: var(--mint-300); flex: none; }

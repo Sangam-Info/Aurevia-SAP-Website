@@ -198,7 +198,7 @@ h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -.01em; }
 .focus { padding-top: 50px; background: var(--paper); }
 .focus__title {
   text-align: center; font-size: clamp(1.6rem, 3.2vw, 2.6rem); font-weight: 700;
-  letter-spacing: .04em; color: var(--teal-850); margin-bottom: clamp(36px, 5vw, 64px);
+  letter-spacing: .04em; color: var(--teal-850); margin-bottom: 36px;
 }
 .focus__title span { color: var(--teal-600); }
 
@@ -222,18 +222,6 @@ h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -.01em; }
 .card__body { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px; }
 .card__title { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 700; margin-bottom: 10px; }
 .card__text { font-size: .92rem; color: rgba(255,255,255,.82); max-width: 42ch; }
-.card__full {
-  color: var(--mint-300); font-size: .95rem; font-weight: 600; line-height: 1.35;
-  max-height: 0; margin: 0; opacity: 0; overflow: hidden; transform: translateY(-6px);
-  transition: opacity .45s var(--ease), max-height .5s var(--ease), transform .45s var(--ease), margin .45s var(--ease);
-}
-.card:hover { transform: translateY(-8px); box-shadow: var(--shadow-card); }
-.card:hover .card__img { transform: scale(1.06); }
-/* hover: lighten the top so the image shows clearly, darken the base so bottom text stays readable */
-.card:hover::after {
-  background: linear-gradient(180deg, rgba(10,38,46,.04) 0%, rgba(10,38,46,.18) 42%, rgba(8,32,40,.94) 80%, rgba(8,32,40,.98) 100%);
-}
-.card:hover .card__full { opacity: 1; max-height: 80px; margin-bottom: 10px; transform: translateY(0); }
 
 /* =========================================================
    CTA HERO

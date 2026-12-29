@@ -171,6 +171,26 @@
     }
   }
 
+  /* ---- Contact page form (standalone, no modal) ---- */
+  var contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!contactForm.checkValidity()) { contactForm.reportValidity(); return; }
+      var d = new FormData(contactForm);
+      var subject = encodeURIComponent("Enquiry: " + (d.get("interest") || "General"));
+      var body = encodeURIComponent(
+        "Name: " + (d.get("name") || "") +
+        "\nEmail: " + (d.get("email") || "") +
+        "\nArea of interest: " + (d.get("interest") || "") +
+        "\n\nRequirement details:\n" + (d.get("details") || "")
+      );
+      var note = document.getElementById("contactNote");
+      window.location.href = "mailto:info@aureviacs.com?subject=" + subject + "&body=" + body;
+      if (note) { note.hidden = false; note.textContent = "Opening your email app to send to info@aureviacs.com…"; }
+    });
+  }
+
   /* ---- Focus cards: touch devices reveal the #20586C panel on tap
           (desktop/pointer devices use the CSS :hover rule instead) ---- */
   var focusCards = Array.prototype.slice.call(document.querySelectorAll(".focus .card"));

@@ -1133,8 +1133,11 @@ body.page-bpc .scenario.section { padding-top: 50px; }
 @media (max-width: 560px) { .solgrid { grid-template-columns: 1fr; } }
 
 /* ===== OUR EXPERTISE (Figma design) ===== */
-.shero__bg--img { background: #0c2f38 url(../images/expertise/hero.jpg) center right / cover no-repeat; }
+.shero__bg--img { background: #0c2f38 url(../images/expertise/hero.jpg) center right / cover no-repeat;
+  transform-origin: 72% 46%; will-change: transform; animation: heroKen 18s ease-in-out infinite alternate; }
+@keyframes heroKen { from { transform: scale(1.05); } to { transform: scale(1.12) translate(-1.1%, -1.3%); } }
 @media (max-width: 860px) { .shero__bg--img { background-position: 72% center; } }
+@media (prefers-reduced-motion: reduce) { .shero__bg--img { animation: none; transform: none; } }
 
 /* two-column split (copy + image) */
 .exp-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 60px); align-items: center; }

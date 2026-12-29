@@ -1094,3 +1094,40 @@ body.page-bpc .scenario.section { padding-top: 50px; }
   border-color: rgba(185,243,228,.3); color: #fff; font-weight: 700;
 }
 .bw-layer--base svg { color: var(--mint-300); flex: none; }
+
+/* ================= OUR EXPERTISE PAGE ================= */
+/* hero visual — three pillars converging to a connected hub */
+.expviz { position: relative; width: 100%; max-width: 520px; height: 352px; margin-left: auto; animation: floaty 6s ease-in-out infinite; }
+.expviz__flow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.expviz__flow path { fill: none; stroke: rgba(134, 227, 197, .55); stroke-width: 2; stroke-dasharray: 4 5; stroke-dashoffset: 300; animation: draw 1.6s linear .9s forwards; }
+.expviz__hub { position: absolute; right: 2%; top: calc(50% - 46px); width: 150px; padding: 18px 16px; text-align: center; border-radius: 18px; z-index: 3;
+  background: linear-gradient(160deg, rgba(20, 64, 78, .96), rgba(9, 38, 48, .93)); border: 1px solid rgba(185, 243, 228, .2); box-shadow: 0 22px 46px rgba(0, 0, 0, .42);
+  opacity: 0; animation: pop .7s var(--ease) .35s forwards; }
+.expviz__hub b { display: block; color: var(--mint-300); font-size: .68rem; letter-spacing: .14em; font-weight: 700; }
+.expviz__hub span { display: block; color: #fff; font-weight: 700; font-size: 1.02rem; margin-top: 5px; }
+.expviz__pill { position: absolute; left: 0; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 14px; min-width: 150px;
+  background: rgba(12, 46, 56, .93); border: 1px solid rgba(185, 243, 228, .16); box-shadow: 0 14px 30px rgba(0, 0, 0, .32); color: #fff; font-weight: 700; font-size: .96rem;
+  opacity: 0; animation: floatCard .55s var(--ease) both; }
+.expviz__pill svg { color: var(--mint-300); flex: none; }
+.expviz__pill--f { top: 2%; animation-delay: .5s; }
+.expviz__pill--d { top: calc(50% - 26px); animation-delay: .66s; }
+.expviz__pill--a { bottom: 2%; animation-delay: .82s; }
+@media (max-width: 980px) { .expviz { margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce) { .expviz, .expviz__hub, .expviz__pill { animation: none; opacity: 1; } .expviz__flow path { animation: none; stroke-dashoffset: 0; } }
+
+/* solutions grid */
+.solgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: clamp(32px, 4vw, 52px); }
+.solcard { position: relative; display: flex; flex-direction: column; gap: 9px; padding: 26px 24px 22px; border-radius: 18px; background: var(--paper);
+  border: 1px solid rgba(16, 59, 70, .1); box-shadow: var(--shadow-soft); text-decoration: none; color: inherit; overflow: hidden;
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease); }
+.solcard::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 0; background: var(--grad-mint-text); transition: width .45s var(--ease); }
+.solcard:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); border-color: rgba(133, 227, 197, .5); }
+.solcard:hover::before { width: 100%; }
+.solcard__num { font-size: .72rem; letter-spacing: .14em; font-weight: 700; color: var(--teal-600); }
+.solcard__title { font-size: 1.22rem; font-weight: 700; color: var(--teal-850); }
+.solcard__desc { font-size: .93rem; color: var(--text-soft); line-height: 1.55; flex: 1; }
+.solcard__link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--teal-600); font-size: .92rem; margin-top: 8px; }
+.solcard__link svg { transition: transform .3s var(--ease); }
+.solcard:hover .solcard__link svg { transform: translate(3px, -3px); }
+@media (max-width: 900px) { .solgrid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .solgrid { grid-template-columns: 1fr; } }

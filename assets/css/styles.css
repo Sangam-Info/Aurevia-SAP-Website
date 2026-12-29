@@ -1131,3 +1131,44 @@ body.page-bpc .scenario.section { padding-top: 50px; }
 .solcard:hover .solcard__link svg { transform: translate(3px, -3px); }
 @media (max-width: 900px) { .solgrid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .solgrid { grid-template-columns: 1fr; } }
+
+/* ===== OUR EXPERTISE (Figma design) ===== */
+.shero__bg--img { background: #0c2f38 url(../images/expertise/hero.jpg) center right / cover no-repeat; }
+@media (max-width: 860px) { .shero__bg--img { background-position: 72% center; } }
+
+/* two-column split (copy + image) */
+.exp-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 60px); align-items: center; }
+.exp-split__img { width: 100%; max-width: 520px; height: auto; display: block; margin-inline: auto; }
+@media (max-width: 860px) { .exp-split { grid-template-columns: 1fr; gap: 34px; } }
+
+/* implementation framework full-width image */
+.exp-framework__img { display: block; width: 100%; max-width: 1120px; height: auto; margin: clamp(30px, 4vw, 52px) auto 0;
+  animation: floaty 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .exp-framework__img { animation: none; } }
+
+/* specialist resources — 4 aspects */
+.spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.spec-card { position: relative; padding: 22px 20px; border-radius: 16px; background: var(--paper);
+  border: 1px solid rgba(16, 59, 70, .1); box-shadow: var(--shadow-soft); }
+.spec-card__n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(50, 152, 188, .12); color: var(--teal-600); font-weight: 700; font-size: .95rem; margin-bottom: 12px; }
+.spec-card__t { font-size: 1.08rem; font-weight: 700; color: var(--teal-850); }
+.spec-card__d { font-size: .9rem; color: var(--text-soft); line-height: 1.5; margin-top: 5px; }
+@media (max-width: 520px) { .spec-grid { grid-template-columns: 1fr; } }
+
+/* capabilities card grids */
+.cap-head { margin-top: clamp(40px, 5vw, 64px); }
+.cap-head .eyebrow { color: #3298bc; }
+.cap-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 700; color: var(--teal-850); margin-top: 8px; }
+.cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: clamp(24px, 3vw, 36px); }
+.cap-card { display: flex; flex-direction: column; padding: 26px 24px; border-radius: 18px; background: var(--paper);
+  border: 1px solid rgba(16, 59, 70, .1); box-shadow: var(--shadow-soft); text-decoration: none; color: inherit; overflow: hidden; position: relative;
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease); }
+.cap-card::before { content: ""; position: absolute; left: 0; top: 0; width: 0; height: 3px; background: var(--grad-mint-text); transition: width .45s var(--ease); }
+.cap-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); border-color: rgba(133, 227, 197, .5); }
+.cap-card:hover::before { width: 100%; }
+.cap-card__t { font-size: 1.35rem; font-weight: 700; color: var(--teal-700); }
+.cap-card__sub { font-size: .92rem; font-weight: 600; color: var(--teal-600); margin-top: 3px; }
+.cap-card__rule { width: 48px; height: 3px; border-radius: 2px; background: var(--grad-mint-text); margin: 14px 0; }
+.cap-card__d { font-size: .93rem; color: var(--text-soft); line-height: 1.55; flex: 1; }
+@media (max-width: 860px) { .cap-grid { grid-template-columns: 1fr; } }

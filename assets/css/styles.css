@@ -1139,10 +1139,14 @@ body.page-bpc .scenario.section { padding-top: 50px; }
 @media (max-width: 860px) { .shero__bg--img { background-position: 72% center; } }
 @media (prefers-reduced-motion: reduce) { .shero__bg--img { animation: none; transform: none; } }
 
+/* tighter section rhythm for this page (match Figma spacing) */
+body.page-expertise .section { padding-block: clamp(30px, 3.4vw, 48px); }
+body.page-expertise .shero + .section { padding-top: clamp(40px, 4.4vw, 64px); }
+
 /* two-column split (copy + image) */
 .exp-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 60px); align-items: center; }
-.exp-split__img { width: 100%; max-width: 520px; height: auto; display: block; margin-inline: auto; }
-@media (max-width: 860px) { .exp-split { grid-template-columns: 1fr; gap: 34px; } }
+.exp-split__img { width: 100%; max-width: 480px; height: auto; display: block; margin-inline: auto; }
+@media (max-width: 860px) { .exp-split { grid-template-columns: 1fr; gap: 30px; } }
 
 /* implementation framework full-width image */
 .exp-framework__img { display: block; width: 100%; max-width: 1120px; height: auto; margin: clamp(30px, 4vw, 52px) auto 0;

@@ -1175,3 +1175,75 @@ body.page-expertise .shero + .section { padding-top: clamp(40px, 4.4vw, 64px); }
 .cap-card__rule { display: block; width: 108px; height: 2px; background: rgba(16, 59, 70, .22); margin: 18px 0; }
 .cap-card__d { display: block; font-size: clamp(1rem, 1.3vw, 1.12rem); color: #0c2f38; opacity: .78; line-height: 1.5; }
 @media (max-width: 860px) { .cap-grid { grid-template-columns: 1fr; gap: 34px; } }
+
+/* =========================================================
+   ABOUT AUREVIA PAGE
+   ========================================================= */
+/* ---- Hero ---- */
+body.page-about .shero__bg--img { background-image: url(../images/about/hero.jpg); background-position: center right; }
+body.page-about .shero__bg--img::before {
+  content:""; position:absolute; inset:0;
+  background: linear-gradient(90deg, rgba(10,45,55,.94) 0%, rgba(10,45,55,.6) 40%, rgba(10,45,55,0) 70%);
+}
+body.page-about .shero__inner { grid-template-columns: 1fr; min-height: 360px; align-content: center; padding-block: clamp(56px, 7vw, 92px); }
+body.page-about .shero__copy { max-width: 560px; }
+.shero__title--about { font-weight: 800; color: #f5eaea; }
+body.page-about .shero__sub { color: #e9f3f4; max-width: 46ch; }
+.shero__brand { margin-top: 30px; display: flex; flex-direction: column; gap: 6px; }
+.shero__brand-cyan { color: #4ad9d7; font-weight: 600; font-size: 1.04rem; }
+.shero__brand-caps { color: #ffffff; font-weight: 600; letter-spacing: .05em; font-size: .92rem; }
+@media (max-width: 860px) { body.page-about .shero__bg--img { background-position: 78% center; } }
+
+/* ---- Aurevia at a glance ---- */
+.glance__eyebrow { display: flex; align-items: center; gap: 16px; font-weight: 700; letter-spacing: .12em; color: var(--teal-700); font-size: 1.05rem; }
+.glance__line { width: 60px; height: 3px; background: var(--teal-700); border-radius: 2px; }
+.glance__head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 4vw, 60px); align-items: start; margin-top: 24px; }
+.glance__title { font-size: clamp(1.7rem, 3.2vw, 2.3rem); font-weight: 700; color: #103643; line-height: 1.2; letter-spacing: -.01em; }
+.glance__intro { color: var(--teal-700); font-size: 1.02rem; line-height: 1.7; }
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 1.6vw, 22px); margin-top: clamp(30px, 3.6vw, 48px); }
+.stat { display: flex; align-items: center; gap: 14px; background: #017082; color: #fff; border-radius: 22px; padding: 20px; box-shadow: var(--shadow-soft); }
+.stat__icon { color: #bdeef0; flex: 0 0 auto; display: grid; place-items: center; }
+.stat__div { width: 2px; align-self: stretch; min-height: 46px; background: rgba(255,255,255,.28); border-radius: 2px; }
+.stat__text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.stat__text b { font-size: 1.12rem; font-weight: 700; line-height: 1.12; }
+.stat__text em { font-style: normal; font-size: .88rem; font-weight: 500; color: rgba(255,255,255,.86); }
+@media (max-width: 900px) { .glance__head { grid-template-columns: 1fr; gap: 14px; } .stat-row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .stat-row { grid-template-columns: 1fr; } }
+
+/* ---- Your next SAP initiative (contact band) ---- */
+.initiative { position: relative; overflow: hidden; background: #fff; padding-block: clamp(42px, 5vw, 74px); }
+.initiative__fan { position: absolute; top: 0; right: 0; height: 100%; width: auto; object-fit: cover; object-position: left center; pointer-events: none; }
+.initiative__inner { position: relative; z-index: 1; max-width: 680px; }
+.initiative__title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: #103643; letter-spacing: -.01em; }
+.initiative__sub { margin-top: 8px; font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 700; color: var(--teal-700); }
+.initiative__meta { margin-top: 14px; color: var(--text-soft); font-size: 1rem; font-weight: 500; }
+.initiative__meta span { color: #9bb3bb; margin: 0 6px; }
+.contact-list { list-style: none; margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+.contact-row { display: flex; align-items: center; gap: 18px; }
+.contact-row__pill { display: inline-flex; align-items: center; gap: 9px; width: 152px; flex: 0 0 152px; background: var(--teal-600); color: #fff; font-weight: 700; font-size: .98rem; padding: 11px 16px; border-radius: 12px; }
+.contact-row__pill svg { flex: 0 0 auto; }
+.contact-row__val { font-size: 1.1rem; font-weight: 700; color: #0c2f38; }
+.contact-row__val--link { color: var(--teal-600); text-decoration: underline; text-underline-offset: 3px; }
+a.contact-row__val:hover { color: var(--teal-500); }
+.initiative__loc { display: flex; align-items: center; gap: 10px; margin-top: 28px; color: var(--teal-700); font-weight: 700; letter-spacing: .04em; font-size: .98rem; }
+.initiative__loc svg { color: var(--teal-600); flex: 0 0 auto; }
+.initiative__loc span { color: #9bb3bb; margin: 0 4px; }
+@media (max-width: 900px) { .initiative__fan { opacity: .16; } .initiative__inner { max-width: none; } }
+@media (max-width: 560px) {
+  .contact-row { gap: 12px; }
+  .contact-row__pill { width: 122px; flex-basis: 122px; font-size: .9rem; padding: 10px 12px; }
+  .contact-row__val { font-size: 1rem; }
+}
+
+/* ---- About Aurevia (light card variant) ---- */
+.about--light { padding: clamp(22px, 4vw, 56px) 0 50px; }
+.about__card--img { background: url(../images/about/clarity-card.jpg) center / cover no-repeat; min-height: 360px; border-radius: 24px; box-shadow: var(--shadow-card); }
+.about__words--tri { display: flex; flex-direction: column; gap: 6px; font-size: clamp(2rem, 3.6vw, 3.1rem); font-weight: 800; line-height: 1.1; }
+.about__words--tri .w1 { color: #529c97; }
+.about__words--tri .w2 { color: #13a9a0; }
+.about__words--tri .w3 { color: #025a63; }
+.about__btn { margin-top: 28px; }
+@media (max-width: 860px) {
+  body.page-about .shero__bg--img::before { background: linear-gradient(90deg, rgba(9,42,51,.97) 0%, rgba(9,42,51,.9) 48%, rgba(9,42,51,.74) 100%); }
+  body.page-about .shero__copy { max-width: none; }
+}

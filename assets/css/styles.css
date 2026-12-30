@@ -1391,3 +1391,132 @@ body.page-contact .shero__sub { color: #f0f7f8; max-width: 40ch; }
 .legal__body ul { color: #315563; line-height: 1.75; margin: 0 0 14px 22px; }
 .legal__body li { margin-bottom: 6px; }
 .legal__body a { color: var(--teal-600); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+
+/* =========================================================
+   WAYS TO WORK WITH US — creative cards (Our Expertise)
+   ========================================================= */
+.exp-split--ways { grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px,5vw,64px); align-items: center; }
+@media (max-width: 860px) { .exp-split--ways { grid-template-columns: 1fr; gap: 34px; } }
+
+.ways-track { display: flex; flex-direction: column; gap: 20px; }
+.way-card {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 58px 1fr; gap: 22px; align-items: center;
+  background: linear-gradient(180deg,#ffffff,#f6fbfc);
+  border: 1px solid #d8e7ea; border-radius: 22px; padding: 24px 28px;
+  box-shadow: 0 12px 30px -20px rgba(12,47,56,.4);
+  transition: opacity .6s var(--ease), transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease);
+  transition-delay: var(--d,0ms);
+}
+.way-card:hover { transform: translateY(-5px); box-shadow: 0 30px 60px -28px rgba(12,47,56,.5); border-color: var(--accent); transition-delay: 0s; }
+/* left accent bar on hover */
+.way-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+  background: linear-gradient(180deg,var(--teal-600),var(--accent)); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); z-index: 2; }
+.way-card:hover::before { transform: scaleX(1); }
+/* soft corner glow on hover */
+.way-card::after { content: ""; position: absolute; right: -44px; top: -44px; width: 150px; height: 150px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(133,227,197,.45), transparent 70%); opacity: 0; transition: opacity .45s var(--ease); pointer-events: none; }
+.way-card:hover::after { opacity: 1; }
+/* giant ghost number watermark */
+.way-card__ghost { position: absolute; right: 12px; bottom: -28px; font-size: 6.4rem; font-weight: 800; line-height: 1;
+  color: #0c2f38; opacity: .05; z-index: 0; pointer-events: none; letter-spacing: -.04em; transition: opacity .4s var(--ease), color .4s var(--ease); }
+.way-card:hover .way-card__ghost { opacity: .09; color: #166171; }
+/* gradient pennant number badge */
+.way-card__rail { position: relative; z-index: 1; display: flex; justify-content: center; }
+.way-card__num { display: grid; place-items: center; width: 56px; height: 62px; color: #eafcff; font-weight: 800; font-size: 1.35rem; letter-spacing: .02em;
+  background: linear-gradient(155deg,#0c2f38 0%,#17596b 60%,#1d7f93 100%);
+  clip-path: polygon(0 0,100% 0,100% 70%,50% 100%,0 70%);
+  box-shadow: 0 12px 22px -10px rgba(12,47,56,.75), inset 0 1px 0 rgba(255,255,255,.18);
+  transition: box-shadow .4s var(--ease), transform .4s var(--ease); }
+.way-card:hover .way-card__num { transform: translateY(-2px); box-shadow: 0 16px 28px -8px rgba(29,127,147,.7), 0 0 0 4px rgba(133,227,197,.28), inset 0 1px 0 rgba(255,255,255,.22); }
+/* main content */
+.way-card__main { position: relative; z-index: 1; display: flex; align-items: flex-start; gap: 18px; }
+.way-card__icon { flex: 0 0 auto; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px;
+  background: #e6f7f3; color: #166171; border: 1px solid #cfeee6;
+  transition: background .4s var(--ease), color .4s var(--ease), transform .4s var(--ease), border-color .4s var(--ease); }
+.way-card:hover .way-card__icon { background: linear-gradient(150deg,#166171,#1d7f93); color: #eafcff; border-color: transparent; transform: scale(1.06); }
+.way-card__txt h3 { font-size: clamp(1.2rem,1.7vw,1.4rem); font-weight: 700; color: var(--teal-850); margin-bottom: 6px; line-height: 1.2; }
+.way-card__txt p { color: var(--text-soft); line-height: 1.55; font-size: 1rem; }
+@media (max-width: 520px) {
+  .way-card { grid-template-columns: 46px 1fr; gap: 16px; padding: 20px; }
+  .way-card__num { width: 46px; height: 52px; font-size: 1.15rem; }
+  .way-card__main { flex-direction: column; gap: 12px; }
+  .way-card__ghost { font-size: 5rem; }
+}
+
+/* =========================================================
+   WAYS TO WORK WITH US — enriched intro (left column)
+   ========================================================= */
+.ways-intro { position: relative; }
+.ways-intro::before {
+  content: ""; position: absolute; left: -40px; top: -30px; width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(133,227,197,.28), rgba(133,227,197,0) 70%);
+  pointer-events: none; z-index: 0;
+}
+.ways-intro > * { position: relative; z-index: 1; }
+.ways-intro__kicker { display: block; width: 54px; height: 4px; border-radius: 3px; background: linear-gradient(90deg,#166171,#2fd3e6); margin-bottom: 22px; }
+.ways-intro__badge {
+  display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px 8px 13px; border-radius: 30px;
+  background: linear-gradient(135deg, rgba(133,227,197,.24), rgba(47,211,230,.12));
+  border: 1px solid rgba(22,97,113,.2); color: var(--teal-600); font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+}
+.ways-intro__badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #1d7f93; box-shadow: 0 0 0 0 rgba(29,127,147,.55); animation: waysPulse 2.4s ease-out infinite; }
+@keyframes waysPulse { 0%{box-shadow:0 0 0 0 rgba(29,127,147,.5)} 70%{box-shadow:0 0 0 9px rgba(29,127,147,0)} 100%{box-shadow:0 0 0 0 rgba(29,127,147,0)} }
+@media (prefers-reduced-motion: reduce) { .ways-intro__badge .dot { animation: none; } }
+.ways-intro__title { margin-top: 20px; font-size: clamp(1.95rem,3.4vw,2.95rem); font-weight: 800; color: var(--teal-850); line-height: 1.12; letter-spacing: -.015em; }
+.ways-intro__title .gt {
+  background: linear-gradient(100deg,#1d7f93 0%, #2fd3e6 52%, #166171 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.ways-intro__lead { margin-top: 18px; color: var(--text-soft); font-size: 1.08rem; line-height: 1.7; max-width: 46ch; }
+.ways-points { list-style: none; margin-top: 26px; display: flex; flex-direction: column; gap: 14px; }
+.ways-point { display: flex; align-items: flex-start; gap: 13px; }
+.ways-point__ic {
+  flex: 0 0 auto; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
+  background: linear-gradient(150deg, rgba(133,227,197,.34), rgba(47,211,230,.18)); color: var(--teal-600);
+  border: 1px solid rgba(22,97,113,.14);
+}
+.ways-point > span:last-child { color: var(--teal-850); font-weight: 600; font-size: 1.02rem; line-height: 1.45; padding-top: 3px; }
+.ways-intro__cta { margin-top: 30px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.ways-intro__hint { color: var(--text-soft); font-size: .92rem; }
+@media (max-width: 860px) {
+  .ways-intro::before { left: -20px; top: -20px; width: 200px; height: 200px; }
+  .ways-intro__lead { max-width: none; }
+}
+
+/* =========================================================
+   OUR EXPERTISE — "Ways to work with us" (creative text side)
+   ========================================================= */
+.ways-sec { position: relative; overflow: hidden; }
+.exp-split--ways { align-items: center; }
+.ways-copy { position: relative; }
+.ways-ghost {
+  position: absolute; left: -.06em; top: -.46em; z-index: 0; pointer-events: none; user-select: none;
+  font-size: clamp(190px, 26vw, 360px); font-weight: 800; line-height: .8; letter-spacing: -.04em;
+  background: linear-gradient(158deg, rgba(47,201,214,.20), rgba(22,97,113,.05) 70%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ways-copy > :not(.ways-ghost) { position: relative; z-index: 1; }
+.ways-kicker {
+  display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px;
+  text-transform: uppercase; letter-spacing: .2em; font-weight: 700; font-size: .82rem; color: var(--teal-600);
+}
+.ways-kicker__line { width: 38px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--teal-500), #4ad9d7); }
+.ways-kicker__dot { width: 8px; height: 8px; border-radius: 50%; background: #4ad9d7; box-shadow: 0 0 0 0 rgba(74,217,215,.55); animation: waysPulse 2.4s ease-out infinite; }
+@keyframes waysPulse { 0%{box-shadow:0 0 0 0 rgba(74,217,215,.55)} 70%{box-shadow:0 0 0 11px rgba(74,217,215,0)} 100%{box-shadow:0 0 0 0 rgba(74,217,215,0)} }
+.ways-title { font-size: clamp(2rem, 3.8vw, 3.3rem); font-weight: 800; line-height: 1.08; letter-spacing: -.015em; color: var(--teal-850); max-width: 12ch; }
+.ways-title__hl { background: linear-gradient(100deg, #0f7d8f 8%, #22b6c9 55%, #4ad9d7 100%); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; }
+.ways-sub { display: flex; align-items: center; gap: 14px; margin-top: 22px; font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 500; color: var(--text-soft); }
+.ways-sub::before { content: ""; flex: 0 0 auto; width: 30px; height: 2px; border-radius: 2px; background: var(--teal-600); }
+.ways-visual { position: relative; display: flex; justify-content: center; }
+.ways-visual__glow { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(58% 55% at 60% 46%, rgba(74,217,215,.22), rgba(74,217,215,0) 70%); filter: blur(6px); }
+.ways-visual__img { position: relative; z-index: 1; width: 100%; max-width: 560px; height: auto; display: block; animation: waysFloat 7s ease-in-out infinite; }
+@keyframes waysFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@media (prefers-reduced-motion: reduce) { .ways-visual__img, .ways-kicker__dot { animation: none; } }
+@media (max-width: 860px) {
+  .exp-split--ways { grid-template-columns: 1fr; }
+  .ways-ghost { font-size: clamp(150px, 40vw, 220px); top: -.35em; }
+  .ways-title { max-width: none; }
+  .ways-title__hl { white-space: normal; }
+  .ways-visual { order: 2; }
+}

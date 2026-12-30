@@ -171,6 +171,18 @@
     }
   }
 
+  /* ---- Implementation framework: sequential step animation ---- */
+  var fwFlow = document.querySelector(".fw-flow");
+  if (fwFlow && "IntersectionObserver" in window) {
+    fwFlow.classList.add("fw-ready");
+    var fwObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("fw-in"); fwObs.unobserve(e.target); }
+      });
+    }, { threshold: 0.25 });
+    fwObs.observe(fwFlow);
+  }
+
   /* ---- Contact page form (standalone, no modal) ---- */
   var contactForm = document.getElementById("contactForm");
   if (contactForm) {

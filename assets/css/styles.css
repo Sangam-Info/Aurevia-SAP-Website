@@ -1721,20 +1721,60 @@ body.page-expertise .ctaband__inner[data-reveal].is-visible { opacity: 1; transf
 
 /* =========================================================
    OUR EXPERTISE HERO — SAP graphic (right column)
-   Animation matches the Home page hero visual: the figure
-   reveals in once via the shared [data-reveal] entrance
-   (fade + gentle rise), then rests — same mechanism as
-   index.html's .hero__visual (no loop, no sheen, no glow).
-   Size, drop-shadow and position are unchanged.
+   Same image, lively motion:
+   - Whole figure floats as one (heroIn entrance + floaty loop).
+   - Soft teal glow behind it (::before).
+   - Glossy light sweep glinting across the graphic (::after),
+     masked to the image's exact shape via the webp itself and
+     blended with 'screen' so it reads as a moving highlight.
+   Image, layout, colours and styling unchanged.
    ========================================================= */
 body.page-expertise .shero__figure {
   position: relative; z-index: 1; justify-self: center;
   width: 100%; max-width: 560px;
+  animation: heroIn .9s cubic-bezier(.16,1,.3,1) both, floaty 6s ease-in-out 1.05s infinite;
+}
+/* teal glow behind the graphic */
+body.page-expertise .shero__figure::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  left: 50%; top: 52%; width: 86%; height: 78%; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(74,217,215,.20), rgba(74,217,215,0) 72%);
+  filter: blur(4px);
+  animation: sapGlow 5.5s ease-in-out infinite;
+}
+/* glossy highlight that sweeps across the graphic shape */
+body.page-expertise .shero__figure::after {
+  content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none;
+  -webkit-mask: url(../images/expertise/sap-graphic.webp) center / 100% 100% no-repeat;
+          mask: url(../images/expertise/sap-graphic.webp) center / 100% 100% no-repeat;
+  background: linear-gradient(110deg,
+    transparent 38%,
+    rgba(190,245,238,0) 44%,
+    rgba(255,255,255,.55) 50%,
+    rgba(120,225,220,.25) 56%,
+    transparent 64%);
+  background-size: 230% 100%; background-repeat: no-repeat; background-position: 175% 0;
+  mix-blend-mode: screen; opacity: .9;
+  animation: sapSheen 5.5s ease-in-out 1.4s infinite;
 }
 body.page-expertise .shero__graphic {
+  position: relative; z-index: 1;
   display: block; width: 100%; height: auto; margin-inline: auto;
   filter: drop-shadow(0 26px 54px rgba(4,30,36,.5));
 }
+@keyframes sapGlow {
+  0%, 100% { opacity: .5;  transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.06); }
+}
+@keyframes sapSheen {
+  0%       { background-position: 175% 0; }
+  55%,100% { background-position: -75% 0; }
+}
 @media (max-width: 1040px) {
   body.page-expertise .shero__figure { max-width: 420px; margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.page-expertise .shero__figure { animation: heroIn .9s cubic-bezier(.16,1,.3,1) both; }
+  body.page-expertise .shero__figure::before { animation: none; opacity: .6; }
+  body.page-expertise .shero__figure::after { animation: none; opacity: 0; }
 }

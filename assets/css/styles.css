@@ -1559,3 +1559,41 @@ body.page-contact .shero__sub { color: #f0f7f8; max-width: 40ch; }
   .fw-flow.fw-ready .fw-node { opacity: 1; transform: none; transition: none; }
   .fw-flow.fw-ready::before { transform: scaleX(1); transition: none; }
 }
+
+/* =========================================================
+   OUR EXPERTISE — Specialist resources (redesigned cards)
+   ========================================================= */
+.spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px,1.8vw,24px); }
+.spec-card {
+  --ac1: #125f73; --ac2: #2a9db0;
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(165deg,#f4fbfc,#ffffff 62%);
+  border: 1px solid #d9eaef; border-radius: 18px; padding: clamp(22px,2vw,28px);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+}
+.spec-card:nth-child(1) { --ac1: #0c2f38; --ac2: #1b6a7e; }
+.spec-card:nth-child(2) { --ac1: #125f73; --ac2: #2a9db0; }
+.spec-card:nth-child(3) { --ac1: #187e97; --ac2: #34bdd0; }
+.spec-card:nth-child(4) { --ac1: #1f9fb3; --ac2: #4ad9d7; }
+.spec-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; z-index: 2; background: linear-gradient(180deg,var(--ac1),var(--ac2)); transform: scaleY(0); transform-origin: top; transition: transform .4s var(--ease); }
+.spec-card__wm { position: absolute; top: 14px; right: 12px; z-index: 0; color: var(--ac2); opacity: .12; transform-origin: top right; transition: opacity .35s var(--ease), transform .35s var(--ease); }
+.spec-card__n { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 13px; background: linear-gradient(145deg,var(--ac1),var(--ac2)); color: #fff; font-weight: 800; font-size: 1.05rem; box-shadow: 0 10px 22px -10px var(--ac2); }
+.spec-card__t { position: relative; z-index: 1; margin-top: 18px; font-size: 1.18rem; font-weight: 700; color: var(--teal-850); }
+.spec-card__d { position: relative; z-index: 1; margin-top: 8px; font-size: .98rem; color: var(--text-soft); line-height: 1.55; }
+.spec-card:hover { transform: translateY(-6px); box-shadow: 0 24px 46px -22px rgba(12,47,56,.42); border-color: #c2e2ea; }
+.spec-card:hover::before { transform: scaleY(1); }
+.spec-card:hover .spec-card__wm { opacity: .24; transform: scale(1.08); }
+/* staggered scroll-in — uses `translate` (independent of hover `transform`) */
+.spec-grid[data-reveal] .spec-card { opacity: 0; }
+.spec-grid[data-reveal].is-visible .spec-card { animation: specIn .6s var(--ease) both; }
+.spec-grid[data-reveal].is-visible .spec-card:nth-child(1) { animation-delay: 40ms; }
+.spec-grid[data-reveal].is-visible .spec-card:nth-child(2) { animation-delay: 140ms; }
+.spec-grid[data-reveal].is-visible .spec-card:nth-child(3) { animation-delay: 240ms; }
+.spec-grid[data-reveal].is-visible .spec-card:nth-child(4) { animation-delay: 340ms; }
+@keyframes specIn { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .spec-grid[data-reveal] .spec-card { opacity: 1; }
+  .spec-grid[data-reveal].is-visible .spec-card { animation: none; }
+  .spec-card:hover { transform: none; }
+}
+@media (max-width: 560px) { .spec-grid { grid-template-columns: 1fr; } }

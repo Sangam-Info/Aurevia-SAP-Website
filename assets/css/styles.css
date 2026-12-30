@@ -1603,3 +1603,15 @@ body.page-contact .shero__sub { color: #f0f7f8; max-width: 40ch; }
 .spec-visual { display: flex; justify-content: center; align-items: center; }
 .spec-visual__img { width: 100%; max-width: 560px; height: auto; display: block; }
 @media (max-width: 860px) { .spec-visual__img { max-width: 440px; } }
+
+/* Our Expertise — Specialist resources: refined left copy (typography/spacing) */
+.spec-copy { max-width: 540px; }
+.spec-copy__eyebrow { display: flex; align-items: center; gap: 13px; margin: 0 0 20px; font-size: .84rem; font-weight: 700; letter-spacing: .02em; color: var(--teal-600); }
+.spec-copy__eyebrow-line { flex: 0 0 auto; width: 30px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--teal-500), #4ad9d7); }
+.spec-copy__title { font-size: clamp(2rem, 3.4vw, 2.9rem); font-weight: 800; line-height: 1.12; letter-spacing: -.02em; color: var(--teal-850); }
+.spec-copy__lead { margin: 20px 0 0; font-size: 1.08rem; line-height: 1.7; color: var(--text-soft); max-width: 42ch; }
+.spec-copy__cta { margin-top: 28px; display: inline-flex; align-items: center; gap: 10px; }
+.spec-copy__arrow { transition: transform .3s var(--ease); }
+.spec-copy__cta:hover .spec-copy__arrow { transform: translateX(4px); }
+@media (max-width: 860px) { .spec-copy { max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .spec-copy__cta:hover .spec-copy__arrow { transform: none; } }

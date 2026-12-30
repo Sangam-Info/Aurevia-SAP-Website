@@ -380,6 +380,7 @@ h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -.01em; }
 .section--tint { background: var(--paper); }
 .eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--teal-600); }
 .eyebrow--light { color: var(--mint-300); }
+.eyebrow--plain { text-transform: none; letter-spacing: .01em; }
 .head-center { text-align: center; max-width: 760px; margin-inline: auto; }
 .head-center .eyebrow { display: block; margin-bottom: 14px; }
 .head-center h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); font-weight: 700; color: var(--teal-850); }
@@ -1597,3 +1598,8 @@ body.page-contact .shero__sub { color: #f0f7f8; max-width: 40ch; }
   .spec-card:hover { transform: none; }
 }
 @media (max-width: 560px) { .spec-grid { grid-template-columns: 1fr; } }
+
+/* Our Expertise — Specialist resources: Figma hanging-bubble cluster */
+.spec-visual { display: flex; justify-content: center; align-items: center; }
+.spec-visual__img { width: 100%; max-width: 560px; height: auto; display: block; }
+@media (max-width: 860px) { .spec-visual__img { max-width: 440px; } }

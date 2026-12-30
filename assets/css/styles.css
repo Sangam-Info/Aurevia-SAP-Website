@@ -1719,36 +1719,39 @@ body.page-expertise .ctaband__inner[data-reveal].is-visible { opacity: 1; transf
   body.page-expertise .ctaband .btn--light:hover { transform: none; }
 }
 
-/* =========================================================
-   OUR EXPERTISE — hero image light sheen (scoped to page)
-   ========================================================= */
-body.page-expertise .shero__bg--img::before {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(118deg, transparent 43%, rgba(133,227,197,.16) 49%, rgba(255,255,255,.13) 52%, rgba(74,217,215,.11) 55%, transparent 61%);
-  background-size: 230% 100%; background-repeat: no-repeat;
-  -webkit-mask: linear-gradient(90deg, transparent 30%, #000 58%);
-          mask: linear-gradient(90deg, transparent 30%, #000 58%);
-  animation: heroSheen 7.5s linear infinite;
-}
-@keyframes heroSheen { 0% { background-position: 185% 0; } 100% { background-position: -70% 0; } }
-@media (prefers-reduced-motion: reduce) { body.page-expertise .shero__bg--img::before { animation: none; opacity: 0; } }
 
 /* =========================================================
-   OUR EXPERTISE — hero image dynamic motion (match SAP pages)
+   OUR EXPERTISE HERO — SAP graphic (right column)
+   Floating isometric SAP graphic in the empty hero column.
+   Entrance + float match the six SAP-page hero visuals
+   (heroIn + floaty), with a soft teal glow behind it.
+   Scoped to this page; desktop + mobile both handled.
    ========================================================= */
-body.page-expertise .shero { position: relative; overflow: hidden; }
-/* livelier float/zoom + smooth fade-in entrance (floaty/heroIn feel) */
-body.page-expertise .shero__bg--img { animation: heroKen 14s ease-in-out infinite alternate, heroImgIn 1.2s cubic-bezier(.16,1,.3,1) both; }
-@keyframes heroImgIn { from { opacity: 0; } to { opacity: 1; } }
-/* breathing teal glow over the SAP graphic (pulse) */
-body.page-expertise .shero::after {
-  content: ""; position: absolute; z-index: 0; pointer-events: none;
-  top: 46%; right: 7%; width: 42%; height: 76%; transform: translateY(-50%);
-  background: radial-gradient(closest-side, rgba(74,217,215,.17), rgba(74,217,215,0) 72%);
-  animation: heroGlow 5.5s ease-in-out infinite;
+body.page-expertise .shero__figure {
+  position: relative; z-index: 1; justify-self: center;
+  width: 100%; max-width: 560px;
 }
-@keyframes heroGlow { 0%,100% { opacity: .45; transform: translateY(-50%) scale(1); } 50% { opacity: 1; transform: translateY(-50%) scale(1.08); } }
+body.page-expertise .shero__figure::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  left: 50%; top: 52%; width: 86%; height: 78%; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(74,217,215,.20), rgba(74,217,215,0) 72%);
+  filter: blur(4px);
+  animation: sapGlow 5.5s ease-in-out infinite;
+}
+body.page-expertise .shero__graphic {
+  position: relative; z-index: 1;
+  display: block; width: 100%; height: auto; margin-inline: auto;
+  filter: drop-shadow(0 26px 54px rgba(4,30,36,.5));
+  animation: heroIn .9s cubic-bezier(.16,1,.3,1) both, floaty 6s ease-in-out 1.05s infinite;
+}
+@keyframes sapGlow {
+  0%, 100% { opacity: .5;  transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.06); }
+}
+@media (max-width: 1040px) {
+  body.page-expertise .shero__figure { max-width: 420px; margin-top: 8px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  body.page-expertise .shero__bg--img { animation: none; }
-  body.page-expertise .shero::after { animation: none; opacity: .5; }
+  body.page-expertise .shero__graphic { animation: heroIn .9s cubic-bezier(.16,1,.3,1) both; }
+  body.page-expertise .shero__figure::before { animation: none; opacity: .6; }
 }

@@ -1141,8 +1141,7 @@ body.page-bpc .scenario.section { padding-top: 50px; }
 @media (prefers-reduced-motion: reduce) { .shero__bg--img { animation: none; transform: none; } }
 
 /* tighter section rhythm for this page (match Figma spacing) */
-body.page-expertise .section { padding-block: clamp(30px, 3.4vw, 48px); }
-body.page-expertise .shero + .section { padding-top: clamp(40px, 4.4vw, 64px); }
+body.page-expertise .section { padding-top: 0; padding-bottom: 60px; }
 
 /* two-column split (copy + image) */
 .exp-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 60px); align-items: center; }
@@ -1684,7 +1683,7 @@ body.page-contact .shero__sub { color: #f0f7f8; max-width: 40ch; }
 /* =========================================================
    OUR EXPERTISE — Closing CTA (v2: premium floating card)
    ========================================================= */
-body.page-expertise .ctaband { background: transparent; color: #fff; padding-block: clamp(12px, 2vw, 40px); }
+body.page-expertise .ctaband { background: transparent; color: #fff; padding-top: 0; padding-bottom: 60px; }
 body.page-expertise .ctaband::before, body.page-expertise .ctaband::after { content: none; }
 body.page-expertise .ctaband__inner {
   position: relative; overflow: hidden; border-radius: 28px;

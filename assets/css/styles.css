@@ -1933,3 +1933,20 @@ body.page-about .shero__copy { position: relative; }
 .ab-hero__dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; background: linear-gradient(135deg, #7fe9d8, #2fd3e6); box-shadow: 0 0 0 4px rgba(74,217,215,.14); }
 body.page-about .shero__brand { margin-top: 30px; position: relative; padding-left: 16px; }
 body.page-about .shero__brand::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 3px; background: linear-gradient(180deg, #4ad9d7, rgba(74,217,215,0)); }
+
+
+/* =========================================================
+   ABOUT · Your next SAP initiative — two-column + glass panel
+   Intro (title, sub, tags, location) on the left; contact cards
+   inside a floating frosted panel on the right. Content unchanged.
+   ========================================================= */
+.initiative__grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(32px, 4vw, 60px); align-items: center; max-width: 1140px; }
+.initiative__panel { position: relative; background: rgba(255,255,255,.8); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(16,90,110,.12); border-radius: 26px; padding: clamp(20px, 2.4vw, 30px); box-shadow: 0 44px 96px -54px rgba(8,38,46,.6); }
+.initiative__panel::before { content: ""; position: absolute; left: 26px; right: 26px; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, #166171, #2fd3e6 55%, #4ad9d7); }
+.initiative__panel .contact-grid { grid-template-columns: 1fr; max-width: none; margin: 0; gap: 14px; }
+.initiative__panel .ccard { box-shadow: 0 8px 22px -18px rgba(8,38,46,.5); }
+@media (min-width: 881px) { .initiative__fan { opacity: .6; } }
+@media (max-width: 880px) {
+  .initiative__grid { grid-template-columns: 1fr; gap: 30px; }
+  .initiative__panel { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

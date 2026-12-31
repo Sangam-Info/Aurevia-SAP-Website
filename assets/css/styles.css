@@ -1745,7 +1745,8 @@ body.page-expertise .shero__figure::before {
 /* glossy highlight that sweeps across the graphic shape */
 body.page-expertise .shero__figure::after {
   content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none;
-  border-radius: 16px; overflow: hidden;
+  -webkit-mask: url(../images/expertise/sap-graphic.webp) center / 100% 100% no-repeat;
+          mask: url(../images/expertise/sap-graphic.webp) center / 100% 100% no-repeat;
   background: linear-gradient(110deg,
     transparent 38%,
     rgba(190,245,238,0) 44%,
@@ -1759,8 +1760,7 @@ body.page-expertise .shero__figure::after {
 body.page-expertise .shero__graphic {
   position: relative; z-index: 1;
   display: block; width: 100%; height: auto; margin-inline: auto;
-  border-radius: 16px; border: 1px solid rgba(185,243,228,.14);
-  box-shadow: 0 26px 54px rgba(4,30,36,.5);
+  filter: drop-shadow(0 22px 46px rgba(4,30,36,.45));
 }
 @keyframes sapGlow {
   0%, 100% { opacity: .5;  transform: translate(-50%, -50%) scale(1); }

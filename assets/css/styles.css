@@ -1892,3 +1892,16 @@ body.page-approach .shero__graphic {
   body.page-approach .shero__figure::before { animation: none; opacity: .6; }
   body.page-approach .shero__figure::after { animation: none; opacity: 0; }
 }
+
+
+/* =========================================================
+   CONTACT HERO — centered layout to match Figma
+   Photo background removed (shared teal gradient). Eyebrow,
+   title, subtitle (with email) and button centered. No graphic.
+   ========================================================= */
+body.page-contact .shero__inner { justify-items: center; text-align: center; }
+body.page-contact .shero__copy { max-width: 1000px; margin-inline: auto; }
+body.page-contact .shero__sub { max-width: 52ch; margin-inline: auto; }
+body.page-contact .shero__actions { justify-content: center; }
+body.page-contact .shero__sub a { color: #4ad9d7; text-decoration: none; }
+body.page-contact .shero__sub a:hover { text-decoration: underline; }

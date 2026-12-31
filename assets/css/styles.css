@@ -1904,3 +1904,16 @@ body.page-contact .shero__sub { max-width: 52ch; margin-inline: auto; }
 body.page-contact .shero__actions { justify-content: center; }
 body.page-contact .shero__sub a { color: #4ad9d7; text-decoration: none; }
 body.page-contact .shero__sub a:hover { text-decoration: underline; }
+
+
+/* =========================================================
+   WAYS section — vertically center the copy to the VISIBLE
+   image content. ways.png has ~118px transparent whitespace
+   at the top, so the grid centers the image box (correct) but
+   the visible cards sit low; nudge the copy down by a % of the
+   row height so text centers to the cards, responsively.
+   Desktop only (two-column); mobile stacks, no offset.
+   ========================================================= */
+@media (min-width: 861px) {
+  body.page-expertise .ways-copy { top: 7.25%; }
+}

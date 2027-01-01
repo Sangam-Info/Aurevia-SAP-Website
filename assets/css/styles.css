@@ -1950,3 +1950,8 @@ body.page-about .shero__brand::before { content: ""; position: absolute; left: 0
   .initiative__grid { grid-template-columns: 1fr; gap: 30px; }
   .initiative__panel { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+
+/* Remove the decorative pulsing dot before the 'Illustrative scenario'
+   badge across all service pages (content unchanged). */
+.scenario__badge .dot { display: none; }

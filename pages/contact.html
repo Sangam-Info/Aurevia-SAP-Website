@@ -51,48 +51,76 @@
     <!-- ============ GET IN TOUCH — CONTACT FORM ============ -->
     <section class="section contact-sec" id="contact-form">
       <div class="container">
-        <div class="contact-head" data-reveal>
-          <p class="accent-eyebrow"><span class="accent-eyebrow__line" aria-hidden="true"></span>Get in touch</p>
-          <h2 class="contact-title">Let&rsquo;s start<br /><span>with your goals</span></h2>
-          <p class="contact-lead">Tell us what you&rsquo;re working on and how we can help. You can also reach us at <a href="mailto:info@aureviacs.com">info@aureviacs.com</a>.</p>
+        <div class="contact-split" data-reveal>
+
+          <!-- LEFT — brand panel -->
+          <aside class="contact-aside">
+            <div class="contact-aside__glow" aria-hidden="true"></div>
+            <div class="contact-aside__grid" aria-hidden="true"></div>
+            <p class="accent-eyebrow accent-eyebrow--light"><span class="accent-eyebrow__line" aria-hidden="true"></span>Get in touch</p>
+            <h2 class="contact-aside__title">Let&rsquo;s start<br /><span>with your goals</span></h2>
+            <p class="contact-aside__lead">Tell us what you&rsquo;re working on and how we can help — and we&rsquo;ll take it from there.</p>
+            <ul class="contact-methods">
+              <li class="contact-method">
+                <span class="contact-method__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+                <span class="contact-method__body"><span class="contact-method__k">Email</span><a href="mailto:info@aureviacs.com">info@aureviacs.com</a></span>
+              </li>
+              <li class="contact-method">
+                <span class="contact-method__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.25 1z"/></svg></span>
+                <span class="contact-method__body"><span class="contact-method__k">Phone</span><a href="tel:+917016099176">+91 7016 099 176</a></span>
+              </li>
+              <li class="contact-method">
+                <span class="contact-method__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.5 8h4V24h-4zM8 8h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4 0 4.78 2.64 4.78 6.08V24h-4v-7c0-1.67-.03-3.8-2.32-3.8-2.32 0-2.68 1.8-2.68 3.68V24H8z"/></svg></span>
+                <span class="contact-method__body"><span class="contact-method__k">LinkedIn</span><a href="https://www.linkedin.com/company/aurevia-consultancy-service" target="_blank" rel="noopener">Aurevia Consultancy Service</a></span>
+              </li>
+            </ul>
+            <div class="contact-aside__foot">
+              <span class="contact-aside__pulse" aria-hidden="true"></span>
+              We reply to every enquiry personally.
+            </div>
+          </aside>
+
+          <!-- RIGHT — form card -->
+          <div class="contact-card">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="contact-form__row">
+                <label class="field">
+                  <span class="field__label">Your name<span class="req">*</span></span>
+                  <input type="text" name="name" autocomplete="name" placeholder="Enter your full name" required />
+                </label>
+                <label class="field">
+                  <span class="field__label">Work email<span class="req">*</span></span>
+                  <input type="email" name="email" autocomplete="email" placeholder="name@company.com" required />
+                </label>
+              </div>
+
+              <label class="field">
+                <span class="field__label">Area of interest<span class="req">*</span></span>
+                <select name="interest" required>
+                  <option value="" disabled selected>Select an area</option>
+                  <option>SAP BPC</option>
+                  <option>SAP Analytics Cloud</option>
+                  <option>Group Reporting</option>
+                  <option>SAP Datasphere</option>
+                  <option>SAP BW</option>
+                  <option>SAP PaPM</option>
+                  <option>Let's discuss</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field__label">Let&rsquo;s discuss &mdash; Requirement details <span class="opt">(optional)</span></span>
+                <textarea name="details" rows="5" placeholder="Share your goals, challenges or project details…"></textarea>
+              </label>
+
+              <div class="contact-form__foot">
+                <button type="submit" class="btn btn--dark">Send your enquiry</button>
+                <p class="contact-form__note" id="contactNote" role="status" hidden></p>
+              </div>
+            </form>
+          </div>
+
         </div>
-
-        <form class="contact-form" id="contactForm" data-reveal novalidate>
-          <div class="contact-form__row">
-            <label class="field">
-              <span class="field__label">Your name<span class="req">*</span></span>
-              <input type="text" name="name" autocomplete="name" placeholder="Enter your full name" required />
-            </label>
-            <label class="field">
-              <span class="field__label">Work email<span class="req">*</span></span>
-              <input type="email" name="email" autocomplete="email" placeholder="name@company.com" required />
-            </label>
-          </div>
-
-          <label class="field">
-            <span class="field__label">Area of interest<span class="req">*</span></span>
-            <select name="interest" required>
-              <option value="" disabled selected>Select an area</option>
-              <option>SAP BPC</option>
-              <option>SAP Analytics Cloud</option>
-              <option>Group Reporting</option>
-              <option>SAP Datasphere</option>
-              <option>SAP BW</option>
-              <option>SAP PaPM</option>
-              <option>Let's discuss</option>
-            </select>
-          </label>
-
-          <label class="field">
-            <span class="field__label">Let&rsquo;s discuss &mdash; Requirement details <span class="opt">(optional)</span></span>
-            <textarea name="details" rows="5" placeholder="Share your goals, challenges or project details…"></textarea>
-          </label>
-
-          <div class="contact-form__foot">
-            <button type="submit" class="btn btn--dark">Send your enquiry</button>
-            <p class="contact-form__note" id="contactNote" role="status" hidden></p>
-          </div>
-        </form>
       </div>
     </section>
   </main>

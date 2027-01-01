@@ -333,8 +333,9 @@ h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -.01em; }
    RESPONSIVE
    ========================================================= */
 @media (max-width: 1040px) {
-  .hero__inner { grid-template-columns: 1fr; gap: 44px; }
-  .hero__visual { max-width: 520px; }
+  .hero__inner { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .hero__copy, .hero__visual { min-width: 0; }
+  .hero__visual { max-width: 520px; width: 100%; }
   .cards { grid-template-columns: repeat(2, 1fr); }
   .footer__grid { grid-template-columns: 1fr 1fr; }
 }

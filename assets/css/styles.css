@@ -2079,3 +2079,48 @@ body.page-about .shero__brand::before { content: ""; position: absolute; left: 0
 @media (prefers-reduced-motion: reduce) {
   .contact-split.is-visible .contact-form > * { animation: none; }
   .contact-aside__pulse { animation: none; } }
+
+
+/* =================================================================
+   PROJECT ENQUIRY BAND — CREATIVE POLISH (Our Approach page)
+   Visual only. Wording and the Contact link are unchanged.
+   ================================================================= */
+.enquiry { isolation: isolate; border: 1px solid rgba(185,243,228,.14); }
+
+/* depth layers: mint corner glow + faint grid, masked to the copy side */
+.enquiry::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(75% 130% at 0% 0%, rgba(94,225,222,.22), transparent 55%),
+    radial-gradient(60% 90% at 6% 100%, rgba(43,155,245,.16), transparent 60%),
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: auto, auto, 36px 36px, 36px 36px;
+  -webkit-mask: radial-gradient(130% 120% at 0% 50%, #000 32%, transparent 80%);
+          mask: radial-gradient(130% 120% at 0% 50%, #000 32%, transparent 80%); }
+
+/* slow diagonal light sweep */
+.enquiry::after { content: ""; position: absolute; top: -40%; height: 180%; width: 40%; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(185,243,228,.12), transparent);
+  transform: skewX(-18deg); left: -45%; animation: enqSheen 7.5s ease-in-out infinite; }
+@keyframes enqSheen { 0% { left: -45%; } 55%, 100% { left: 135%; } }
+
+.enquiry__copy, .enquiry__btn { position: relative; z-index: 2; }
+
+/* eyebrow: leading accent line + brighter mint */
+.enquiry__eyebrow { display: inline-flex; align-items: center; gap: 12px; color: #8ff0e6; text-transform: uppercase; }
+.enquiry__eyebrow-line { flex: 0 0 auto; width: 30px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, #2FD3E6, #b9f3e4); }
+
+/* highlighted words in the title */
+.enquiry__title .enquiry__hl { background: linear-gradient(90deg, #b9f3e4 0%, #8ff0e6 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* button: arrow + lift + mint glow */
+.enquiry__btn { display: inline-flex; align-items: center; gap: 10px;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.enquiry__btn::after { content: ""; width: 18px; height: 18px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat; transition: transform .25s var(--ease); }
+.enquiry__btn:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -16px rgba(94,225,222,.55); }
+.enquiry__btn:hover::after { transform: translateX(3px); }
+
+@media (prefers-reduced-motion: reduce) { .enquiry::after { animation: none; } }

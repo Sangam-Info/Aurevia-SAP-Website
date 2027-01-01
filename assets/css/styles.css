@@ -2124,3 +2124,16 @@ body.page-about .shero__brand::before { content: ""; position: absolute; left: 0
 .enquiry__btn:hover::after { transform: translateX(3px); }
 
 @media (prefers-reduced-motion: reduce) { .enquiry::after { animation: none; } }
+
+
+/* =================================================================
+   HERO TITLES — always render as exactly two lines on desktop.
+   Each <br> segment is kept on one line and the title is sized so
+   the longest line fits its column. Below 1024px the title wraps
+   naturally (keeps mobile readable). Wording is unchanged.
+   ================================================================= */
+@media (min-width: 1024px) {
+  .hero__title, .shero__title { white-space: nowrap; }
+  .shero__title { font-size: clamp(1.9rem, 3.0vw, 2.55rem); }
+  .hero__title  { font-size: clamp(2.2rem, 4.55vw, 3.85rem); }
+}

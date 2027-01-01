@@ -1326,7 +1326,7 @@ body.page-approach .shero__sub { color: var(--on-dark-soft); max-width: 34ch; }
 
 /* ---- Enquiry banner ---- */
 .enquiry-sec { padding-block: clamp(40px, 5vw, 66px); }
-.enquiry { position: relative; overflow: hidden; border-radius: 24px; background: #073343 url(../images/approach/enquiry.jpg) right center / cover no-repeat; color: #fff;
+.enquiry { position: relative; overflow: hidden; border-radius: 24px; background: var(--grad-hero); color: #fff;
   display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: clamp(32px, 4vw, 48px) clamp(28px, 4vw, 50px); box-shadow: var(--shadow-card); }
 .enquiry__copy { max-width: 640px; }
 .enquiry__eyebrow { color: #b9edf0; font-weight: 700; letter-spacing: .09em; font-size: .82rem; }

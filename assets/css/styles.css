@@ -118,6 +118,10 @@ h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -.01em; }
 }
 .nav__links > a:not(.btn):hover { color: var(--teal-600); }
 .nav__links > a:not(.btn):hover::after { width: 100%; }
+/* Active page indicator: persistent, deeper colour + bold, distinct from the
+   lighter animated hover underline above. Stays visible without hovering. */
+.nav__links > a:not(.btn)[aria-current="page"] { color: var(--teal-700); font-weight: 600; }
+.nav__links > a:not(.btn)[aria-current="page"]::after { width: 100%; background: var(--teal-700); }
 .nav__cta { padding: 13px 28px; }
 .nav__cta-mobile { display: none; }
 .nav__toggle { display: none; background: none; border: 0; cursor: pointer; width: 44px; height: 44px; padding: 10px; }
@@ -718,7 +722,7 @@ body.page-bpc .scenario.section { padding-top: 50px; }
 .approach__head .eyebrow { display: block; margin-bottom: 14px; }
 .approach__title { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 700; color: var(--teal-850); letter-spacing: -.01em; }
 .approach__title span { color: var(--teal-600); }
-.approach__intro { color: var(--text-soft); line-height: 1.75; max-width: 34ch; }
+.approach__intro { color: var(--text-soft); line-height: 1.75; }
 .approach__steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 56px); }
 .approach__step { border-top: 1px solid rgba(12,47,56,.14); padding-top: 28px; }
 .approach__step .eyebrow { display: block; margin-bottom: 16px; }

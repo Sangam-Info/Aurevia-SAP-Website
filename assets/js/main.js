@@ -277,4 +277,24 @@
     var rt;
     window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(run, 150); });
   })();
+
+  /* ---- Mark the current page's nav link as active (aria-current="page").
+          Works with clean URLs (/pages/bpc) and .html URLs alike. ---- */
+  (function navActive() {
+    var links = document.querySelectorAll(".nav__links > a:not(.btn)");
+    if (!links.length) return;
+    function norm(s) {
+      s = (s || "").split("?")[0].split("#")[0].split("/").pop().toLowerCase();
+      s = s.replace(/\.html$/, "");
+      return (s === "" || s === "index") ? "index" : s;
+    }
+    var path = norm(location.pathname);
+    var expertise = ["our-expertise", "bpc", "sac", "group-reporting", "datasphere", "sap-bw", "sap-papm"];
+    links.forEach(function (a) {
+      a.removeAttribute("aria-current");
+      var href = norm(a.getAttribute("href"));
+      var match = (href === path) || (href === "our-expertise" && expertise.indexOf(path) >= 0);
+      if (match) a.setAttribute("aria-current", "page");
+    });
+  })();
 })();

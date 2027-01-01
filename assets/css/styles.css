@@ -400,7 +400,7 @@ h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -.01em; }
 .shero__kicker { margin-top: 10px; font-size: .95rem; color: var(--on-dark-soft); }
 .shero__title { margin-top: 18px; font-size: clamp(2.2rem, 4.4vw, 3.6rem); font-weight: 800; letter-spacing: -.02em; }
 .shero__title .grad { background: var(--grad-mint-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.shero__sub { margin-top: 20px; color: var(--on-dark-soft); max-width: 42ch; font-size: 1.08rem; }
+.shero__sub { margin-top: 20px; color: var(--on-dark-soft); font-size: 1.08rem; }
 .shero__actions { margin-top: 32px; display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
 
 /* Plan-with-confidence bar chart card */

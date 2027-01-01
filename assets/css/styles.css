@@ -146,7 +146,7 @@ h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -.01em; }
 .hero__title .grad {
   background: var(--grad-mint-text); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.hero__sub { margin-top: 22px; font-size: clamp(1rem, 1.3vw, 1.22rem); color: var(--on-dark-soft); max-width: 34ch; }
+.hero__sub { margin-top: 22px; font-size: clamp(1rem, 1.3vw, 1.22rem); color: var(--on-dark-soft); }
 .hero__actions { margin-top: 36px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
 .hero__eyebrow { margin-top: 30px; font-size: .82rem; font-weight: 600; letter-spacing: .22em; color: var(--mint-300); }
 
@@ -2132,8 +2132,7 @@ body.page-about .shero__brand::before { content: ""; position: absolute; left: 0
    the longest line fits its column. Below 1024px the title wraps
    naturally (keeps mobile readable). Wording is unchanged.
    ================================================================= */
-@media (min-width: 1024px) {
-  .hero__title, .shero__title { white-space: nowrap; }
-  .shero__title { font-size: clamp(1.9rem, 3.0vw, 2.55rem); }
-  .hero__title  { font-size: clamp(2.2rem, 4.55vw, 3.85rem); }
+.hero__title, .shero__title { font-size: 55px; line-height: 1.12; white-space: normal; }
+@media (max-width: 640px) {
+  .hero__title, .shero__title { font-size: clamp(2rem, 9vw, 2.75rem); }
 }

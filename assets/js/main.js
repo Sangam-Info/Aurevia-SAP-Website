@@ -238,23 +238,30 @@
     var WHITE = "#ffffff", MINT = "#b7f3e6";
     titles.forEach(function (el) {
       if (!el.hasAttribute("data-title-raw")) {
-        var tmp = document.createElement("div");
-        tmp.innerHTML = el.innerHTML;
-        el.setAttribute("data-title-raw", (tmp.textContent || "").replace(/\s+/g, " ").trim());
+        el.setAttribute("data-title-raw", el.innerHTML);
       }
     });
     function colour(el) {
       var raw = el.getAttribute("data-title-raw");
-      if (!raw) return;
-      var words = raw.split(" ");
+      if (raw == null) return;
+      // Keep hard <br> breaks; strip any other tags to plain text per segment.
+      var segs = raw.split(/<br\s*\/?>/i).map(function (s) {
+        var tmp = document.createElement("div");
+        tmp.innerHTML = s;
+        return (tmp.textContent || "").replace(/\s+/g, " ").trim();
+      });
       el.textContent = "";
       var spans = [];
-      words.forEach(function (w, i) {
-        var s = document.createElement("span");
-        s.textContent = w;
-        el.appendChild(s);
-        spans.push(s);
-        if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
+      segs.forEach(function (seg, si) {
+        var words = seg ? seg.split(" ") : [];
+        words.forEach(function (w, i) {
+          var s = document.createElement("span");
+          s.textContent = w;
+          el.appendChild(s);
+          spans.push(s);
+          if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
+        });
+        if (si < segs.length - 1) el.appendChild(document.createElement("br"));
       });
       var top = null, line = 0;
       spans.forEach(function (s) {

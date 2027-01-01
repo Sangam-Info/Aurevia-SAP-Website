@@ -229,4 +229,45 @@
       }
     });
   }
+
+  /* ---- Hero title: colour by visual line
+          line 1 = #ffffff, line 2 = #b7f3e6, line 3 = #ffffff, ... ---- */
+  (function heroLineColours() {
+    var titles = document.querySelectorAll(".hero__title, .shero__title");
+    if (!titles.length) return;
+    var WHITE = "#ffffff", MINT = "#b7f3e6";
+    titles.forEach(function (el) {
+      if (!el.hasAttribute("data-title-raw")) {
+        var tmp = document.createElement("div");
+        tmp.innerHTML = el.innerHTML;
+        el.setAttribute("data-title-raw", (tmp.textContent || "").replace(/\s+/g, " ").trim());
+      }
+    });
+    function colour(el) {
+      var raw = el.getAttribute("data-title-raw");
+      if (!raw) return;
+      var words = raw.split(" ");
+      el.textContent = "";
+      var spans = [];
+      words.forEach(function (w, i) {
+        var s = document.createElement("span");
+        s.textContent = w;
+        el.appendChild(s);
+        spans.push(s);
+        if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
+      });
+      var top = null, line = 0;
+      spans.forEach(function (s) {
+        var ot = s.offsetTop;
+        if (top === null || Math.abs(ot - top) > 4) { top = ot; line++; }
+        s.style.color = (line % 2 === 1) ? WHITE : MINT;
+      });
+    }
+    function run() { titles.forEach(colour); }
+    run();
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(run); }
+    window.addEventListener("load", run);
+    var rt;
+    window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(run, 150); });
+  })();
 })();

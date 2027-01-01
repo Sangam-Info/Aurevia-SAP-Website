@@ -713,7 +713,7 @@ body.page-bpc .scenario.section { padding-top: 50px; }
    HOME — OUR APPROACH section
    ========================================================= */
 .approach { padding: 0 0 50px; background: var(--paper); }
-.approach__head { display: grid; grid-template-columns: 1.7fr 1fr; gap: 40px; align-items: end; margin-bottom: clamp(36px, 4vw, 56px); }
+.approach__head { display: grid; grid-template-columns: 1.7fr 1fr; gap: 40px; align-items: end; margin-bottom: clamp(36px, 4vw, 10px); }
 .approach__head .eyebrow { display: block; margin-bottom: 14px; }
 .approach__title { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 700; color: var(--teal-850); letter-spacing: -.01em; }
 .approach__title span { color: var(--teal-600); }
@@ -1142,6 +1142,7 @@ body.page-bpc .scenario.section { padding-top: 50px; }
 
 /* tighter section rhythm for this page (match Figma spacing) */
 body.page-expertise .section { padding-top: 0; padding-bottom: 60px; }
+body.page-expertise .shero { margin-bottom: 60px; }
 
 /* two-column split (copy + image) */
 .exp-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 60px); align-items: center; }

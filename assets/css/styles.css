@@ -1143,6 +1143,7 @@ body.page-bpc .scenario.section { padding-top: 50px; }
 /* tighter section rhythm for this page (match Figma spacing) */
 body.page-expertise .section { padding-top: 0; padding-bottom: 60px; }
 body.page-expertise .shero { margin-bottom: 60px; }
+body.page-expertise .ways-sec { padding-top: 60px; }
 
 /* two-column split (copy + image) */
 .exp-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 60px); align-items: center; }

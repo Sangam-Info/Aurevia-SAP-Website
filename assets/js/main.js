@@ -297,4 +297,19 @@
       if (match) a.setAttribute("aria-current", "page");
     });
   })();
+
+  /* ---- Footer email/phone: always fire mailto:/tel: directly, never scroll.
+          Guards against any stale markup or handler causing a jump to top. ---- */
+  (function footerContactLinks() {
+    var links = document.querySelectorAll(".footer__social a, .footer__contact a");
+    links.forEach(function (a) {
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("mailto:") === 0 || href.indexOf("tel:") === 0) {
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          window.location.href = href;
+        });
+      }
+    });
+  })();
 })();

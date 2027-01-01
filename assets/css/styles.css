@@ -1273,7 +1273,7 @@ body.page-approach .shero__inner { grid-template-columns: 1fr; min-height: 380px
 body.page-approach .shero__copy { max-width: 560px; }
 body.page-approach .shero__eyebrow { color: var(--mint-300); letter-spacing: .14em; }
 body.page-approach .shero__title .cyan { color: #a6f0e3; }
-body.page-approach .shero__sub { color: var(--on-dark-soft); max-width: 34ch; }
+body.page-approach .shero__sub { color: var(--on-dark-soft); }
 @media (max-width: 860px) {
   body.page-approach .shero__bg--img::before { background: linear-gradient(90deg, rgba(7,51,67,.96) 0%, rgba(7,51,67,.9) 50%, rgba(7,51,67,.72) 100%); }
   body.page-approach .shero__copy { max-width: none; }

@@ -295,10 +295,7 @@ h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -.01em; }
 }
 .footer__logo { height: 56px; width: auto; margin-bottom: 18px; }
 .footer__tag { color: var(--text-soft); max-width: 26ch; font-size: .96rem; }
-.footer__contact { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
-.footer__contact a { color: var(--text-soft); font-size: .96rem; width: fit-content; transition: color .25s var(--ease), transform .25s var(--ease); }
-.footer__contact a:hover { color: var(--teal-600); transform: translateX(3px); }
-.footer__social { display: flex; gap: 12px; margin-top: 18px; }
+.footer__social { display: flex; gap: 12px; margin-top: 22px; }
 .footer__social a {
   width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
   background: var(--teal-850); color: #fff; transition: transform .3s var(--ease), background .3s var(--ease);
